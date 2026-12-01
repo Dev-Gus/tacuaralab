@@ -2,6 +2,7 @@
 import { home } from '../lib/home';
 import { pageUrl, type Language } from '../lib/pages';
 import { whatsappUrl } from '../lib/contact';
+import GrowthRoadmap from './GrowthRoadmap.astro';
 interface Props { lang: Language }
 const { lang } = Astro.props;
 const text = home[lang];
@@ -10,15 +11,18 @@ const contact = whatsappUrl(text.message);
 ---
 <div class="home">
   <section class="home-hero" aria-labelledby="home-title">
-    <div class="site-container">
-    <h1 id="home-title">{text.heading}</h1>
-    <div class="home-hero-detail">
-      <p class="text-xl text-muted">{text.subtitle}</p>
-      <div class="hero-actions">
-        <a class="button" href={contact}>{text.button}</a>
-        <a class="text-link" href={services}>{text.servicesButton}</a>
+    <div class="site-container home-hero-grid">
+      <div class="home-hero-copy">
+        <h1 id="home-title">{text.heading}</h1>
+        <div class="home-hero-detail">
+          <p class="text-xl text-muted">{text.subtitle}</p>
+          <div class="hero-actions">
+            <a class="button" href={contact}>{text.button}</a>
+            <a class="text-link" href={services}>{text.servicesButton}</a>
+          </div>
+        </div>
       </div>
-    </div>
+      <GrowthRoadmap lang={lang} />
     </div>
   </section>
   <div class="site-container"><ul class="home-trust">{text.trust.map(item => <li>{item}</li>)}</ul></div>

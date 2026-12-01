@@ -1,11 +1,11 @@
 # Design system
 
 Approved palette (unchanged): Paper `#F6F4ED`, Surface `#FFFFFF`, Ink `#202B27`, Muted `#58655D`, Bamboo `#2F6048`, Line `#CDD4CA`.
-System fonts only; no downloads. Content is capped at 72rem with 16px mobile / 32px larger-screen gutters. Spacing follows the 4px base. All primary content starts at the header logo's left edge; paragraph widths are limited to about 60ch without centering narrow wrappers.
+Body, navigation and mono labels retain their system stacks. H1–H3 and the header wordmark use self-hosted Bricolage Grotesque as the sole font exception. Content is capped at 72rem with 16px mobile / 32px larger-screen gutters. Spacing follows the 4px base. All primary content starts at the header logo's left edge; paragraph widths are limited to about 60ch without centering narrow wrappers.
 
 ## Logo mark and favicons
 
-The shared ES/EN header pairs the supplied inline SVG cane mark (28px tall, 8px gap) with real HTML text spelled exactly "Tacuara Lab", without a trailing period. Both form one link to the current language's Home. The mark is decorative: `aria-hidden="true"`, no title; the HTML brand text remains the link's accessible name. Preserve the supplied geometry; adjust only the viewBox if needed to prevent clipping. The wordmark has weight 700.
+The shared ES/EN header pairs the supplied inline SVG cane mark (28px tall, 8px gap) with real HTML text spelled exactly "Tacuara Lab", without a trailing period. Both form one link to the current language's Home. The mark is decorative: `aria-hidden="true"`, no title; the HTML brand text remains the link's accessible name. Preserve the supplied geometry; adjust only the viewBox if needed to prevent clipping. The wordmark uses Bricolage Grotesque at weight 800 and retains its existing tracking.
 
 Use Bamboo `#2F6048` for primary green and Paper `#F6F4ED` for cream. No dark green or leaf tokens exist in the palette: retain the artwork fallbacks `#0B4A37` (cane joints), `#5FA777` (header leaf) and `#A8D8B0` (favicon leaf). These artwork colors do not change UI tokens.
 
@@ -21,9 +21,11 @@ Eyebrows use Muted, the mono stack, 0.75rem type, uppercase and 0.14em tracking.
 
 All headings use weight 800, -0.025em tracking and line height 0.98–1.05, preserving sentence case. Home H1: `clamp(2.75rem, 9vw, 6rem)`. Other H1s: `clamp(2.5rem, 7vw, 4.5rem)`. H2: `clamp(2rem, 4.5vw, 3.25rem)`. Row and project titles: `clamp(1.5rem, 3vw, 2rem)`. Closing H2s grow to 4rem. Body: fluid 1.0625–1.125rem, line height 1.6. Package prices: 2.5rem, weight 800; list prices remain struck through.
 
+`public/fonts/bricolage-grotesque-latin-wght-normal.woff2` is the unmodified 41,344-byte Latin file from `@fontsource-variable/bricolage-grotesque` 5.3.0, committed with its SIL OFL license. It exposes only the 200–800 weight axis and includes Spanish accents, ü, ñ and inverted punctuation. Committing this one file avoids the full package (544,183 unpacked bytes); no dependency or external font request is added. The shared head preloads it once with `crossorigin`; `@font-face` uses `font-display: swap`. The local Arial Bold fallback uses `size-adjust: 102%`, `ascent-override: 91.18%`, `descent-override: 26.47%` and zero line gap. Vertical overrides follow the font's 930/270/1000 ascent/descent/em metrics; size adjustment is tuned against rendered ES/EN Home heading wraps, including Lighthouse's mobile viewport, with a deliberately delayed font request.
+
 ## Sections and rows
 
-Content sections use a 1px Line top rule and `clamp(4rem, 8vw, 7rem)` vertical padding. Hero content has no top rule. Home has a single left-aligned hero stack, with a 34rem tagline and 1.5rem action gap. Its four mono trust labels have top and bottom rules, four columns on desktop and two on mobile. The existing Surface token supplies the Home hero and process backgrounds.
+Content sections use a 1px Line top rule and `clamp(4rem, 8vw, 7rem)` vertical padding. Hero content has no top rule. Home keeps its left-aligned text, 34rem tagline and 1.5rem action gap; below 1024px the growth roadmap follows the buttons with a 3rem gap. From 1024px the hero uses vertically centered 55/45 columns with a fluid 2–4rem gap. Its four mono trust labels have top and bottom rules, four columns on desktop and two on mobile. The existing Surface token supplies the Home hero and process backgrounds.
 
 Home benefits, package previews and process use numbered ruled rows: 4rem / 1fr / 1.2fr columns on desktop; number and title above the description on mobile. Numbers are decorative, mono, 0.75rem and Muted. Services process preserves its five complete sentences in an ordered list, with a number beside each sentence. Included/excluded items use unnumbered ruled lists. Extras, payment/ownership/credit and FAQ use label-or-question / text rows on desktop and stack on mobile.
 
@@ -35,7 +37,15 @@ One filled primary action per section or independent service package. Buttons us
 
 Home, Services, Projects and About end in a full-width Bamboo band outside the content container, with content aligned inside the shared container. Text and secondary links use Paper; the inverted button uses Paper with Bamboo text and square corners. Focus outlines in these bands use Paper.
 
-No shadows, gradients, animations or transitions. Images have square corners; form inputs and the textarea have square corners.
+No shadows or transitions. Gradients, animation and rounded cane joints are limited to the decorative Home growth roadmap described below. Images have square corners; form inputs and the textarea have square corners.
+
+## Home growth roadmap
+
+One shared Astro component renders typed ES/EN content as an ordered list: far, later, soon, now. Each row has a 52px decorative cane column, 20px gap and 108px minimum height. Segments are 26px wide, joints 40×9px; future segments have a 2px dashed outline without a bottom border. The heading uses `clamp(2rem, 3vw, 2.5rem)`, row H3s 1.2rem, timing labels .9rem/600 and descriptions .98rem with a 34ch limit. Labels and descriptions retain the body stack; headings retain weight 800 and existing tracking.
+
+The reference's seven distinct colors have no exact matches in the existing palette or logo artwork, so the minimum new tokens are scoped by name to the cane: `--color-cane-now` `#2F6F33`, `--color-cane-now-light` `#4C9A3F`, `--color-cane-soon` `#8FBF86`, `--color-cane-soon-light` `#B6D9AB`, `--color-cane-outline` `#7C9A80`, `--color-cane-future-node` `#DDD3A6`, and `--color-cane-node` `#C9B45E`. Now/soon labels reuse the cane-now token; later/far labels and all descriptions reuse Muted. Other colors remain unchanged.
+
+CSS grows segments from the bottom once per load over .7s with `cubic-bezier(.2,.7,.2,1)`, delayed 1.3/.95/.6/.15s from top to bottom. Joints pop over .35s with `ease-out`, .55s after their segment starts. All animation is disabled under `prefers-reduced-motion: reduce`. Segments are `aria-hidden`; all text remains available without client JavaScript.
 
 ## About portrait and Contact
 
