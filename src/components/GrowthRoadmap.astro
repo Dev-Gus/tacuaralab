@@ -1,4 +1,5 @@
 ---
+import CaneFoliage from './CaneFoliage.astro';
 import { growthRoadmap } from '../lib/growthRoadmap';
 import type { Language } from '../lib/pages';
 
@@ -11,7 +12,19 @@ const text = growthRoadmap[lang];
   <ol class="cane" role="list">
     {text.rows.map(row => (
       <li class={`cane-row cane-${row.stage}`}>
-        <span class="seg" aria-hidden="true"><i></i></span>
+        <span class="seg" aria-hidden="true">
+          <i></i>
+          {row.stage === 'far' && [0, 1, 2].map(layer => (
+            <span class="leaf-crown leaf-layer" style={`--layer: ${layer}`}>
+              <CaneFoliage layer={layer} />
+            </span>
+          ))}
+          {(row.stage === 'far' || row.stage === 'later') && (
+            <span class="leaf-sprig leaf-layer" style={`--layer: ${row.stage === 'far' ? 3 : 4}`}>
+              <CaneFoliage sprig mirror={row.stage === 'later'} />
+            </span>
+          )}
+        </span>
         <div>
           <h3>{row.heading}</h3>
           <p class="roadmap-description">{row.text}</p>
@@ -22,28 +35,34 @@ const text = growthRoadmap[lang];
 </aside>
 
 <style>
-  .growth-roadmap { min-width: 0; }
+  .growth-roadmap { min-width: 0; --cane-leaf: #5fa777; --cane-node: #0b4a37; }
   h2 { font-size: clamp(2rem, 3vw, 2.5rem); }
   .cane { margin-top: 2rem; }
   .cane-row { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 20px; min-height: 132px; }
   .cane-row > div { padding-bottom: 1rem; }
-  .cane-far { --d: 1.3s; --node: var(--color-cane-future-node); }
-  .cane-later { --d: .95s; --node: var(--color-cane-future-node); }
-  .cane-soon { --d: .6s; --node: var(--color-cane-node); }
-  .cane-now { --d: .15s; --node: var(--color-cane-node); }
-  .seg { position: relative; display: flex; justify-content: center; }
-  .seg i { display: block; width: 26px; height: 100%; transform-origin: bottom; animation: grow .7s cubic-bezier(.2, .7, .2, 1) both; animation-delay: var(--d); }
-  .seg::after { content: ''; position: absolute; top: -4px; left: 50%; width: 40px; height: 9px; margin-left: -20px; border-radius: 5px; background: var(--node); animation: pop .35s ease-out both; animation-delay: calc(var(--d) + .55s); }
-  .cane-far .seg::before { content: ''; position: absolute; top: -16px; left: calc(50% + 4px); width: 24px; height: 12px; border-radius: 100% 0 100% 0; background: var(--color-cane-now-light); transform-origin: left bottom; animation: pop .35s ease-out both; animation-delay: calc(var(--d) + .9s); }
-  .cane-far .seg i, .cane-later .seg i, .cane-soon .seg i { background: linear-gradient(90deg, var(--color-cane-soon), var(--color-cane-soon-light) 45%, var(--color-cane-soon)); }
-  .cane-now .seg i { background: linear-gradient(90deg, var(--color-cane-now), var(--color-cane-now-light) 45%, var(--color-cane-now)); }
-  .cane-row:first-child .seg i { border-radius: 13px 13px 0 0; }
-  .cane-row:last-child .seg i { border-radius: 0 0 4px 4px; }
+  .cane-far { --d: 1.3s; --w: 14px; }
+  .cane-later { --d: .95s; --w: 16px; }
+  .cane-soon { --d: .6s; --w: 18px; }
+  .cane-now { --d: .15s; --w: 20px; }
+  .seg { position: relative; display: flex; justify-content: center; color: var(--color-bamboo); contain: layout style; }
+  /* Overlap the joins so the original stagger never exposes a seam. */
+  .seg i { position: absolute; bottom: -12px; display: block; width: var(--w); height: calc(100% + 12px); background: linear-gradient(90deg, var(--color-bamboo), color-mix(in srgb, var(--color-bamboo), var(--cane-leaf) 12%) 45%, var(--color-bamboo)); transform-origin: bottom; animation: grow .7s cubic-bezier(.2, .7, .2, 1) both; animation-delay: var(--d); }
+  .seg::after { content: ''; position: absolute; top: -1px; left: calc(50% - (var(--w) + 2px) / 2); width: calc(var(--w) + 2px); height: 2px; border-radius: 1px; background: var(--cane-node); animation: pop .35s ease-out both; animation-delay: calc(var(--d) + .55s); }
+  .cane-far .seg i { top: -24px; height: calc(100% + 36px); clip-path: polygon(50% 0, 100% 16%, 100% 100%, 0 100%, 0 16%); }
+  .cane-row:last-child .seg i { bottom: 0; height: 100%; border-radius: 0 0 4px 4px; }
+  .leaf-crown, .leaf-sprig { position: absolute; left: 0; width: 52px; fill: currentColor; overflow: visible; }
+  .leaf-crown { top: -32px; height: 104px; }
+  .leaf-sprig { top: 0; height: 56px; }
+  .leaf-layer :global(svg) { display: block; width: 100%; height: 100%; overflow: visible; }
+  /* Defer leaf layout until its pop starts; the SVG boxes are already reserved. */
+  .leaf-layer { content-visibility: hidden; transform-origin: 26px 0; animation: pop .3s ease-out both, foliate .3s step-start both; animation-delay: calc(2.2s + var(--layer, 0) * .08s); }
   h3 { font-size: 1.2rem; }
   .roadmap-description { max-width: 34ch; color: var(--color-muted); font-size: .98rem; }
   @keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
   @keyframes pop { from { opacity: 0; transform: scaleX(.3); } to { opacity: 1; transform: scaleX(1); } }
+  @keyframes foliate { from { display: none; content-visibility: hidden; } to { display: block; content-visibility: visible; } }
   @media (prefers-reduced-motion: reduce) {
-    .seg i, .seg::after, .cane-far .seg::before { animation: none; }
+    .seg i, .seg::after, .leaf-layer { animation: none; }
+    .leaf-layer { content-visibility: visible; }
   }
 </style>

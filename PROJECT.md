@@ -24,6 +24,8 @@ Home, Projects (grid + one case study page per project), Services & pricing, Abo
 - Privacy-friendly analytics
 
 ## Status
+- [x] Hero cane redraw (ES/EN), 2026-12-02: uniform Bamboo taper, thin green nodes, 12-leaf crown and two four-leaf sprigs; copy/layout from `080fc75` preserved; DESIGN.md updated.
+  Build/check, visual 360/1280px + mid-animation, reduced motion and 360–1280px layouts passed; mobile Lighthouse medians (3 runs/language) ES 100 / EN 100, Accessibility/Best Practices 100, CLS 0; INDEXABLE=false.
 - [x] Hero roadmap → benefits (ES/EN), 2026-12-02: supplied copy, four CSS-only growing segments/rings and tip leaf, reduced-motion final state; DESIGN.md updated.
   Build/check and 360–1280px layouts passed; mobile Lighthouse medians (3 runs/language) ES 100 / EN 100, Accessibility/Best Practices 100, CLS 0; INDEXABLE stays false.
 - [x] Bricolage performance fix (ES/EN), 2026-12-01: static 800 Latin font reduced to 19,220 bytes with identical appearance; build/check passed. Mobile Lighthouse medians ES 99 / EN 100, Accessibility/Best Practices 100, CLS 0.

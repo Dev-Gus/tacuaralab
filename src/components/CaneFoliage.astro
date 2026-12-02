@@ -1,0 +1,29 @@
+---
+interface Props { layer?: number; sprig?: boolean; mirror?: boolean }
+const { layer = 0, sprig = false, mirror = false } = Astro.props;
+type Leaf = [x: number, y: number, angle: number, width: number, length: number, light?: boolean];
+const crown: Leaf[][] = [
+  [[26, -22, 10, .5, .25], [24, -17, -52, .7, .48], [29, -14, 64, .7, .58, true], [21, -8, -114, .8, .58]],
+  [[34, -10, 145, .8, .7], [17, 2, -158, .85, .95, true], [21, -2, -179, .75, .85], [36, 9, 164, 1, 1.15, true]],
+  [[30, 2, 188, .9, 1.22], [41, 23, 191, .85, 1.08], [12, 15, 174, .8, 1.04, true], [31, 14, 204, .8, .9, true]],
+];
+const sprigLeaves: Leaf[] = [[20, 6, -88, .65, .45], [16, 10, -153, .7, .8, true], [10, 15, 174, .7, .9], [16, 20, 159, .6, .7, true]];
+const shape = 'M0 0Q-8-15 0-36Q10-12 0 0Z';
+// Build compact static matrices: no browser script or SVG use shadow trees.
+function transform([x, y, angle, width, length]: Leaf) {
+  const radians = angle * Math.PI / 180;
+  const flip = mirror ? -1 : 1;
+  const values = [flip * width * Math.cos(radians), width * Math.sin(radians), -flip * length * Math.sin(radians), length * Math.cos(radians), mirror ? 52 - x : x, y];
+  return `matrix(${values.map(n => String(Math.round(n * 100) / 100).replace(/^(-?)0\./, '$1.')).join(' ')})`;
+}
+---
+<svg viewBox={sprig ? '0 0 52 56' : '0 -32 52 104'}>
+  {sprig ? (
+    <path d="M26 0Q18 8 9 16M19 7L16 20" transform={mirror ? 'translate(52 0) scale(-1 1)' : undefined} fill="none" stroke="currentColor" stroke-width=".7" />
+  ) : layer === 0 && (
+    <path d="M26-24Q25-14 12 0M25-16Q33-14 39-4M24-7Q17 10 10 18M25-4Q37 10 41 24" fill="none" stroke="currentColor" stroke-width=".8" />
+  )}
+  {(sprig ? sprigLeaves : crown[layer]!).map(leaf => (
+    <path d={shape} transform={transform(leaf)} fill={leaf[5] ? 'var(--cane-leaf)' : undefined} />
+  ))}
+</svg>
