@@ -4,29 +4,26 @@ type GrowthStage = 'far' | 'later' | 'soon' | 'now';
 
 interface GrowthRoadmapContent {
   heading: string;
-  subtitle: string;
-  rows: { stage: GrowthStage; when: string; heading: string; text: string }[];
+  rows: { stage: GrowthStage; heading: string; text: string }[];
 }
 
 export const growthRoadmap = {
   es: {
-    heading: 'Crecemos con tu negocio',
-    subtitle: 'Empezamos por tu sitio web. Después, lo que tu negocio vaya necesitando.',
+    heading: 'Lo que tu sitio hace por tu negocio',
     rows: [
-      { stage: 'far', when: 'Más adelante', heading: 'Software a medida', text: 'Sistemas y apps pensados para tu forma de trabajar.' },
-      { stage: 'later', when: 'Luego', heading: 'Automatización', text: 'Menos tareas repetidas: avisos, planillas y respuestas.' },
-      { stage: 'soon', when: 'Pronto', heading: 'Reservas y tienda online', text: 'Turnos, pedidos y cobros desde tu sitio.' },
-      { stage: 'now', when: 'Hoy', heading: 'Sitio web profesional', text: 'Tu página lista para recibir clientes.' },
+      { stage: 'far', heading: 'Horarios, servicios y ubicación a la vista', text: 'Lo que tus clientes preguntan, respondido de un vistazo.' },
+      { stage: 'later', heading: 'Te encuentran en Google', text: 'Configurado para que Google entienda tu nombre, servicio y zona.' },
+      { stage: 'soon', heading: 'Se ve bien en el celular', text: 'Pensado primero para la pantalla que usan tus clientes.' },
+      { stage: 'now', heading: 'Te escriben por WhatsApp con un toque', text: 'Un botón directo, en cada página.' },
     ],
   },
   en: {
-    heading: 'We grow with your business',
-    subtitle: 'We start with your website. Then, whatever your business needs next.',
+    heading: 'What your site does for your business',
     rows: [
-      { stage: 'far', when: 'Later', heading: 'Custom software', text: 'Systems and apps built around how you work.' },
-      { stage: 'later', when: 'Next', heading: 'Automation', text: 'Fewer repetitive tasks: notifications, spreadsheets and replies.' },
-      { stage: 'soon', when: 'Soon', heading: 'Bookings and online store', text: 'Appointments, orders and payments from your site.' },
-      { stage: 'now', when: 'Today', heading: 'Professional website', text: 'Your page, ready to receive customers.' },
+      { stage: 'far', heading: 'Hours, services and location at a glance', text: 'What customers keep asking, answered in one look.' },
+      { stage: 'later', heading: 'Easy to find on Google', text: 'Set up so Google understands your name, service and area.' },
+      { stage: 'soon', heading: 'Looks great on a phone', text: 'Built for the screen your customers actually use.' },
+      { stage: 'now', heading: 'They message you on WhatsApp in one tap', text: 'A direct button on every page.' },
     ],
   },
 } satisfies Record<Language, GrowthRoadmapContent>;

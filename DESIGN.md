@@ -27,7 +27,7 @@ The shared head preloads the single WOFF2 exactly once with `crossorigin`; `@fon
 
 ## Sections and rows
 
-Content sections use a 1px Line top rule and `clamp(4rem, 8vw, 7rem)` vertical padding. Hero content has no top rule. Home keeps its left-aligned text, 34rem tagline and 1.5rem action gap; below 1024px the growth roadmap follows the buttons with a 3rem gap. From 1024px the hero uses vertically centered 55/45 columns with a fluid 2–4rem gap. Its four mono trust labels have top and bottom rules, four columns on desktop and two on mobile. The existing Surface token supplies the Home hero and process backgrounds.
+Content sections use a 1px Line top rule and `clamp(4rem, 8vw, 7rem)` vertical padding. Hero content has no top rule. Home keeps its left-aligned text, 34rem tagline and 1.5rem action gap; below 1024px the cane benefits follow the buttons with a 3rem gap. From 1024px the hero uses vertically centered 55/45 columns with a fluid 2–4rem gap. Its four mono trust labels have top and bottom rules, four columns on desktop and two on mobile. The existing Surface token supplies the Home hero and process backgrounds.
 
 Home benefits, package previews and process use numbered ruled rows: 4rem / 1fr / 1.2fr columns on desktop; number and title above the description on mobile. Numbers are decorative, mono, 0.75rem and Muted. Services process preserves its five complete sentences in an ordered list, with a number beside each sentence. Included/excluded items use unnumbered ruled lists. Extras, payment/ownership/credit and FAQ use label-or-question / text rows on desktop and stack on mobile.
 
@@ -39,15 +39,15 @@ One filled primary action per section or independent service package. Buttons us
 
 Home, Services, Projects and About end in a full-width Bamboo band outside the content container, with content aligned inside the shared container. Text and secondary links use Paper; the inverted button uses Paper with Bamboo text and square corners. Focus outlines in these bands use Paper.
 
-No shadows or transitions. Gradients, animation and rounded cane joints are limited to the decorative Home growth roadmap described below. Images have square corners; form inputs and the textarea have square corners.
+No shadows or transitions. Gradients, animation and rounded cane joints are limited to the decorative Home benefits cane described below. Images have square corners; form inputs and the textarea have square corners.
 
-## Home growth roadmap
+## Home benefits cane
 
-One shared Astro component renders typed ES/EN content as an ordered list: far, later, soon, now. Each row has a 52px decorative cane column, 20px gap and 108px minimum height. Segments are 26px wide, joints 40×9px; future segments have a 2px dashed outline without a bottom border. The heading uses `clamp(2rem, 3vw, 2.5rem)`, row H3s 1.2rem, timing labels .9rem/600 and descriptions .98rem with a 34ch limit. Labels and descriptions retain the body stack; headings retain weight 800 and existing tracking.
+The shared `GrowthRoadmap` Astro component retains its structure and far/later/soon/now slot classes, rendering typed ES/EN benefits as an ordered list. From top to bottom: hours/services/location, Google, mobile and WhatsApp. Timing labels and the future-services subtitle are removed. Each row reserves a 52px decorative cane column, 20px gap and 132px minimum height, with 1rem bottom padding on its text. These heights are present before animation and text never animates. All four segments are filled and 26px wide, with a 40×9px joint at each row's top and a 24×12px decorative leaf at the tip. The heading uses `clamp(2rem, 3vw, 2.5rem)`, row H3s 1.2rem and descriptions .98rem with a 34ch limit. Descriptions retain the body stack; headings retain weight 800 and existing tracking.
 
-The reference's seven distinct colors have no exact matches in the existing palette or logo artwork, so the minimum new tokens are scoped by name to the cane: `--color-cane-now` `#2F6F33`, `--color-cane-now-light` `#4C9A3F`, `--color-cane-soon` `#8FBF86`, `--color-cane-soon-light` `#B6D9AB`, `--color-cane-outline` `#7C9A80`, `--color-cane-future-node` `#DDD3A6`, and `--color-cane-node` `#C9B45E`. Now/soon labels reuse the cane-now token; later/far labels and all descriptions reuse Muted. Other colors remain unchanged.
+The existing cane-only tokens are retained: `--color-cane-now` `#2F6F33`, `--color-cane-now-light` `#4C9A3F`, `--color-cane-soon` `#8FBF86`, `--color-cane-soon-light` `#B6D9AB`, `--color-cane-outline` `#7C9A80`, `--color-cane-future-node` `#DDD3A6`, and `--color-cane-node` `#C9B45E`. The bottom segment retains the now gradient; all three upper segments reuse the soon gradient. The upper two joints retain future-node, the lower two retain node, and the leaf reuses now-light. The outline token is unused. All descriptions reuse Muted; no new colors are introduced.
 
-CSS grows segments from the bottom once per load over .7s with `cubic-bezier(.2,.7,.2,1)`, delayed 1.3/.95/.6/.15s from top to bottom. Joints pop over .35s with `ease-out`, .55s after their segment starts. All animation is disabled under `prefers-reduced-motion: reduce`. Segments are `aria-hidden`; all text remains available without client JavaScript.
+CSS reuses `grow` to fill every segment from the bottom once per load over .7s with `cubic-bezier(.2,.7,.2,1)`, delayed 1.3/.95/.6/.15s from top to bottom. All four joints reuse `pop` over .35s with `ease-out`, .55s after their segment starts. The tip leaf uses the same pop after the final joint finishes, at 2.2s. Under `prefers-reduced-motion: reduce`, segments, joints and leaf show the final state with no animation. The entire cane artwork is `aria-hidden`; all text remains available without client JavaScript.
 
 ## About portrait and Contact
 
