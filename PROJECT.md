@@ -24,6 +24,8 @@ Home, Projects (grid + one case study page per project), Services & pricing, Abo
 - Privacy-friendly analytics
 
 ## Status
+- [x] Home sections restructure (ES/EN), 2026-12-02: duplicate benefits removed, package cards/compact process added and cane text widened; DESIGN.md updated.
+  Build/check, 12 layouts, requested captures, preserved copy/Pricing and CLS 0 passed; mobile LH medians ES 99 / EN 97 (paired EN 98 vs unchanged 3452a25 95), Accessibility/Best Practices 100; EN 98 floor inconsistent on host; INDEXABLE=false.
 - [ ] Hero cane refinement (ES/EN), 2026-12-02: photo-guided fresh greens, four ridges/sprigs, 16-leaf crown and reserved clearance implemented; DESIGN.md updated; 100/100 Performance target not met on this host.
   Build/check, visual 360/1280px + crown/mid-frame, reduced motion and CLS checks passed; mobile LH medians ES 99 / EN 98 (gzip 98/97; untouched a15b05d 98/98), Accessibility/Best Practices 100, CLS 0; INDEXABLE=false.
 - [x] Hero cane redraw (ES/EN), 2026-12-02: uniform Bamboo taper, thin green nodes, 12-leaf crown and two four-leaf sprigs; copy/layout from `080fc75` preserved; DESIGN.md updated.

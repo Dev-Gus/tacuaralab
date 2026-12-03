@@ -26,21 +26,12 @@ const contact = whatsappUrl(text.message);
     </div>
   </section>
   <div class="site-container"><ul class="home-trust">{text.trust.map(item => <li>{item}</li>)}</ul></div>
-  <section class="home-section" aria-labelledby="benefits-title">
-    <div class="site-container">
-    <p class="eyebrow">{lang === 'es' ? 'Servicios' : 'Services'}</p>
-    <h2 id="benefits-title">{text.benefits.heading}</h2>
-    <div class="numbered-rows">
-      {text.benefits.items.map((item, index) => <article class="numbered-row"><span class="row-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><h3>{item.heading}</h3><p>{item.text}</p></article>)}
-    </div>
-    </div>
-  </section>
   <section class="home-section home-layer" aria-labelledby="packages-title">
     <div class="site-container">
     <p class="eyebrow">{lang === 'es' ? 'Servicios' : 'Services'}</p>
     <h2 id="packages-title">{text.packages.heading}</h2>
-    <div class="numbered-rows">
-      {text.packages.items.map((item, index) => <a class="numbered-row home-package" href={services}><span class="row-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><h3>{item.heading}</h3><p>{item.text}</p></a>)}
+    <div class="home-packages">
+      {text.packages.items.map(item => <article class="card home-package"><h3>{item.heading}</h3><p>{item.text}</p></article>)}
     </div>
     <a class="text-link mt-8" href={services}>{text.packages.link}</a>
     </div>
@@ -49,8 +40,8 @@ const contact = whatsappUrl(text.message);
     <div class="site-container">
     <p class="eyebrow">{lang === 'es' ? 'Proceso' : 'Process'}</p>
     <h2 id="process-title">{text.process.heading}</h2>
-    <ol class="numbered-rows">
-      {text.process.items.map((item, index) => <li class="numbered-row"><span class="row-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><h3>{item.heading}</h3><p>{item.text}</p></li>)}
+    <ol class="home-steps" role="list">
+      {text.process.items.map((item, index) => <li><span class="row-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><h3>{item.heading}</h3><p>{item.text}</p></li>)}
     </ol>
     </div>
   </section>

@@ -9,7 +9,6 @@ interface HomeContent {
   servicesButton: string;
   message: string;
   trust: string[];
-  benefits: { heading: string; items: { heading: string; text: string }[] };
   packages: { heading: string; items: { heading: string; text: string }[]; link: string };
   process: { heading: string; items: { heading: string; text: string }[] };
   proof: { heading: string; text: string; button: string };
@@ -26,11 +25,6 @@ export const home = {
     servicesButton: 'Ver servicios',
     message: 'Hola Gus, vi el sitio de Tacuara Lab y quiero consultar por una página web para mi negocio.',
     trust: ['Hecho en Tacuarembó', 'Dominio y hosting incluidos el primer año', 'Entrega en 7 a 15 días hábiles', 'El dominio y el contenido son tuyos'],
-    benefits: { heading: 'Lo que tenés', items: [
-      { heading: 'Se ve bien en el celular', text: 'Diseño pensado primero para el teléfono, que es donde te busca la gente.' },
-      { heading: 'Te pueden encontrar', text: 'Lo básico de Google resuelto: título, descripción, mapa y datos de tu negocio.' },
-      { heading: 'Te escriben fácil', text: 'Botón de WhatsApp y de llamada siempre a mano.' },
-    ] },
     packages: { heading: 'Dos formas de empezar', items: [
       { heading: 'Presencia', text: 'Una página con quién sos, qué hacés, horarios, mapa y WhatsApp.' },
       { heading: 'Sitio completo', text: 'Hasta cinco páginas, formulario de contacto y versión en inglés opcional.' },
@@ -53,11 +47,6 @@ export const home = {
     servicesButton: 'See services',
     message: "Hi Gus, I saw the Tacuara Lab site and I'd like to ask about a website for my business.",
     trust: ['Made in Tacuarembó', 'Domain and hosting included the first year', 'Delivered in 7 to 15 business days', 'You own your domain and content'],
-    benefits: { heading: 'What you get', items: [
-      { heading: 'Looks good on mobile', text: 'Designed phone-first, because that is where people look for you.' },
-      { heading: 'Easy to find', text: 'Google basics covered: title, description, map and your business details.' },
-      { heading: 'Easy to reach', text: 'WhatsApp and call buttons always within reach.' },
-    ] },
     packages: { heading: 'Two ways to start', items: [
       { heading: 'Presence', text: 'One page with who you are, what you do, hours, map and WhatsApp.' },
       { heading: 'Full site', text: 'Up to five pages, a contact form and an optional English version.' },
