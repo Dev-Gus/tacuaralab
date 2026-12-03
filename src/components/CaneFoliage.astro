@@ -1,29 +1,34 @@
 ---
-interface Props { layer?: number; sprig?: boolean; mirror?: boolean }
-const { layer = 0, sprig = false, mirror = false } = Astro.props;
-type Leaf = [x: number, y: number, angle: number, width: number, length: number, light?: boolean];
+interface Props { layer?: number; sprig?: number; mirror?: boolean }
+const { layer = 0, sprig, mirror = false } = Astro.props;
+const isSprig = sprig !== undefined;
+type Leaf = [x: number, y: number, angle: number, width: number, length: number, bright?: boolean];
 const crown: Leaf[][] = [
-  [[26, -22, 10, .5, .25], [24, -17, -52, .7, .48], [29, -14, 64, .7, .58, true], [21, -8, -114, .8, .58]],
-  [[34, -10, 145, .8, .7], [17, 2, -158, .85, .95, true], [21, -2, -179, .75, .85], [36, 9, 164, 1, 1.15, true]],
-  [[30, 2, 188, .9, 1.22], [41, 23, 191, .85, 1.08], [12, 15, 174, .8, 1.04, true], [31, 14, 204, .8, .9, true]],
+  [[27, -26, 4, .6, .38], [25, -25, -37, .65, .5, true], [30, -22, 53, .7, .55], [21, -14, -89, .65, .48, true], [31, -17, 110, .75, .45]],
+  [[24, -17, -137, .85, .8, true], [33, -13, 153, .9, .82], [19, -6, -169, .85, 1.06], [29, -8, 180, .75, 1.08, true], [39, 4, 169, .9, 1.18, true], [15, 4, -175, .9, 1.15]],
+  [[12, 17, 173, .95, 1.15, true], [22, 9, 187, .8, 1.15], [33, 7, 184, .8, 1.42, true], [40, 20, 193, .9, 1.24], [29, 18, 209, .8, 1.04, true]],
 ];
-const sprigLeaves: Leaf[] = [[20, 6, -88, .65, .45], [16, 10, -153, .7, .8, true], [10, 15, 174, .7, .9], [16, 20, 159, .6, .7, true]];
-const shape = 'M0 0Q-8-15 0-36Q10-12 0 0Z';
-// Build compact static matrices: no browser script or SVG use shadow trees.
+const sprigLeaves: Leaf[] = [[20, 5, -75, .65, .4], [17, 11, -133, .75, .5, true], [14, 17, -166, .8, .88], [19, 15, 177, .8, 1.02, true], [12, 23, 163, .75, .92, true], [21, 25, 168, .7, .74]];
+const size = isSprig ? [1, .92, .8, .66][sprig]! : 1;
+const leaves = isSprig ? sprigLeaves.slice(0, [6, 6, 5, 4][sprig]) : crown[layer]!;
+// Matrices are calculated at build time; the browser reuses one SVG symbol.
 function transform([x, y, angle, width, length]: Leaf) {
   const radians = angle * Math.PI / 180;
   const flip = mirror ? -1 : 1;
-  const values = [flip * width * Math.cos(radians), width * Math.sin(radians), -flip * length * Math.sin(radians), length * Math.cos(radians), mirror ? 52 - x : x, y];
+  const values = [flip * size * width * Math.cos(radians), size * width * Math.sin(radians), -flip * size * length * Math.sin(radians), size * length * Math.cos(radians), 26 + flip * size * (x - 26), size * y];
   return `matrix(${values.map(n => String(Math.round(n * 100) / 100).replace(/^(-?)0\./, '$1.')).join(' ')})`;
 }
 ---
-<svg viewBox={sprig ? '0 0 52 56' : '0 -32 52 104'}>
-  {sprig ? (
-    <path d="M26 0Q18 8 9 16M19 7L16 20" transform={mirror ? 'translate(52 0) scale(-1 1)' : undefined} fill="none" stroke="currentColor" stroke-width=".7" />
-  ) : layer === 0 && (
-    <path d="M26-24Q25-14 12 0M25-16Q33-14 39-4M24-7Q17 10 10 18M25-4Q37 10 41 24" fill="none" stroke="currentColor" stroke-width=".8" />
+<svg viewBox={isSprig ? '0 0 52 80' : '0 -48 52 128'}>
+  {!isSprig && layer === 0 && (
+    <defs><symbol id="tl-leaf" overflow="visible"><path d="M0 0Q-5-14 0-40Q6-13 0 0Z" /></symbol></defs>
   )}
-  {(sprig ? sprigLeaves : crown[layer]!).map(leaf => (
-    <path d={shape} transform={transform(leaf)} fill={leaf[5] ? 'var(--cane-leaf)' : undefined} />
+  {isSprig ? (
+    <path d="M26 0Q19 7 12 23M18 10L21 25" transform={`translate(26 0) scale(${mirror ? -size : size} ${size}) translate(-26 0)`} fill="none" stroke="currentColor" stroke-width=".7" />
+  ) : layer === 0 && (
+    <path d="M26-24Q25-14 12 0M25-18Q33-17 40-8M24-7Q17 10 10 18M25-4Q37 10 41 24" fill="none" stroke="currentColor" stroke-width=".8" />
+  )}
+  {leaves.map(leaf => (
+    <use href="#tl-leaf" transform={transform(leaf)} fill={leaf[5] ? 'var(--cane-leaf-bright)' : undefined} />
   ))}
 </svg>

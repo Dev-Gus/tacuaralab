@@ -24,6 +24,8 @@ Home, Projects (grid + one case study page per project), Services & pricing, Abo
 - Privacy-friendly analytics
 
 ## Status
+- [ ] Hero cane refinement (ES/EN), 2026-12-02: photo-guided fresh greens, four ridges/sprigs, 16-leaf crown and reserved clearance implemented; DESIGN.md updated; 100/100 Performance target not met on this host.
+  Build/check, visual 360/1280px + crown/mid-frame, reduced motion and CLS checks passed; mobile LH medians ES 99 / EN 98 (gzip 98/97; untouched a15b05d 98/98), Accessibility/Best Practices 100, CLS 0; INDEXABLE=false.
 - [x] Hero cane redraw (ES/EN), 2026-12-02: uniform Bamboo taper, thin green nodes, 12-leaf crown and two four-leaf sprigs; copy/layout from `080fc75` preserved; DESIGN.md updated.
   Build/check, visual 360/1280px + mid-animation, reduced motion and 360–1280px layouts passed; mobile Lighthouse medians (3 runs/language) ES 100 / EN 100, Accessibility/Best Practices 100, CLS 0; INDEXABLE=false.
 - [x] Hero roadmap → benefits (ES/EN), 2026-12-02: supplied copy, four CSS-only growing segments/rings and tip leaf, reduced-motion final state; DESIGN.md updated.
