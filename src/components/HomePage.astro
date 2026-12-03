@@ -3,6 +3,8 @@ import { home } from '../lib/home';
 import { pageUrl, type Language } from '../lib/pages';
 import { whatsappUrl } from '../lib/contact';
 import GrowthRoadmap from './GrowthRoadmap.astro';
+import ProjectCard from './ProjectCard.astro';
+import { projectCards } from '../lib/projects';
 interface Props { lang: Language }
 const { lang } = Astro.props;
 const text = home[lang];
@@ -46,10 +48,12 @@ const contact = whatsappUrl(text.message);
     </div>
   </section>
   <section class="home-section home-proof" aria-labelledby="proof-title">
-    <div class="site-container home-proof-content">
-    <p class="eyebrow">{lang === 'es' ? 'Proyectos' : 'Projects'}</p>
+    <div class="site-container">
     <h2 id="proof-title">{text.proof.heading}</h2>
-    <div><p class="text-lg text-muted">{text.proof.text}</p><a class="text-link mt-6" href={pageUrl(lang, 'projects')}>{text.proof.button}</a></div>
+    <div class="projects-grid mt-8">
+      {projectCards.map(project => <ProjectCard lang={lang} project={project} headingLevel="h3" />)}
+    </div>
+    <a class="text-link mt-8" href={pageUrl(lang, 'projects')}>{text.proof.button}</a>
     </div>
   </section>
   <section class="home-closing closing-band" aria-labelledby="closing-title">

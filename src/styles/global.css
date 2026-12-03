@@ -66,8 +66,11 @@
   .card, .open-item { border-top: 1px solid var(--color-line); padding-top: 2rem; }
   .project-card { border-top: 1px solid var(--color-line); padding-top: 2rem; }
   .project-title { font-size: clamp(1.5rem, 3vw, 2rem); }
-  .projects-grid { padding-bottom: var(--spacing-home-section); }
-  .projects-grid .eyebrow { margin-bottom: 1rem; }
+  .projects-grid { display: grid; grid-template-columns: minmax(0, 440px); justify-content: center; gap: 2rem; }
+  .projects-main .projects-grid { padding-bottom: var(--spacing-home-section); }
+  @media (min-width: 900px) {
+    .projects-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
   main section { margin-top: 0; border-top: 1px solid var(--color-line); padding-block: var(--spacing-home-section); }
   main section.card { border-radius: 0; }
   .eyebrow, .contact-details dt { color: var(--color-muted); font-family: var(--font-mono); text-transform: uppercase; font-size: .75rem; font-weight: 400; letter-spacing: .14em; }
@@ -101,8 +104,6 @@
   .home-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.5rem; margin-top: 2rem; }
   .home-steps h3 { margin-top: .75rem; font-size: 1.5rem; }
   .home-steps p { margin-top: .75rem; color: var(--color-muted); }
-  .home-proof-content { display: grid; gap: 2rem; }
-  .home-proof-content > .eyebrow { margin: 0; }
   .closing-band { background: var(--color-bamboo); color: var(--color-paper); text-align: left; }
   .closing-band h2 { max-width: 18ch; font-size: clamp(2.5rem, 6vw, 4rem); line-height: 1; }
   .closing-band .eyebrow, .closing-band .text-link { color: var(--color-paper); }
@@ -135,8 +136,6 @@
     .home-packages { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
     .process-rows > li { grid-template-columns: 4rem minmax(0, 1fr); gap: 2rem; }
     .detail-row, .faq-rows > div { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 2rem; }
-    .home-proof-content { grid-template-columns: 1fr 1fr; gap: 2rem 4rem; }
-    .home-proof-content > .eyebrow { grid-column: 1 / -1; }
     .about-intro { grid-template-columns: minmax(0, 1fr) 400px; grid-template-rows: auto 1fr; gap: 2rem 4rem; }
     .about-intro h1 { grid-column: 1; grid-row: 1; }
     .about-copy { grid-column: 1; grid-row: 2; }

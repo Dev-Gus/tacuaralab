@@ -8,12 +8,11 @@ import servicesEs from '../assets/tacuara-lab/tacuara-lab-services-es.webp';
 import homeEn from '../assets/tacuara-lab/tacuara-lab-home-en.webp';
 import servicesEn from '../assets/tacuara-lab/tacuara-lab-services-en.webp';
 
-import ceroCover from '../assets/project-covers/cero-yuyo.webp';
-import tacuaraCoverEs from '../assets/project-covers/tacuara-lab-es.webp';
-import tacuaraCoverEn from '../assets/project-covers/tacuara-lab-en.webp';
+import barberoCover from '../assets/project-covers/barbero-maykol-mobile.webp';
+import ceroCover from '../assets/project-covers/cero-yuyo-mobile.webp';
+import tacuaraCover from '../assets/project-covers/tacuara-lab-mobile.webp';
 
 export interface CaseStudyContent {
-  cover: { src: ImageMetadata; alt: string };
   slug: string;
   title: string;
   description: string;
@@ -36,9 +35,9 @@ export interface CaseStudy {
 export const projects = {
   es: {
     title: 'Proyectos de diseño web en Uruguay | Tacuara Lab',
-    description: 'Conocé Tacuara Lab y Cero Yuyo, dos proyectos propios de diseño web desde Tacuarembó, Uruguay, y cómo trabajar conmigo.',
+    description: 'Conocé los sitios de Barbero Maykol, Cero Yuyo y Tacuara Lab: proyectos de diseño web desde Tacuarembó, Uruguay.',
     heading: 'Proyectos',
-    intro: 'Dos proyectos hechos de punta a punta: este sitio y el de Cero Yuyo, mi servicio de corte de pasto en Tacuarembó. Así trabajo: simple, rápido y pensado para el celular.',
+    intro: 'Sitios hechos de punta a punta para negocios de Tacuarembó: simples, rápidos y pensados para el celular.',
     link: 'Ver el caso de estudio',
     back: 'Volver a Proyectos',
     invitation: {
@@ -50,9 +49,9 @@ export const projects = {
   },
   en: {
     title: 'Web design projects in Uruguay | Tacuara Lab',
-    description: 'Explore Tacuara Lab and Cero Yuyo, two of my own web design projects from Tacuarembó, Uruguay, and find out how to work with me.',
+    description: 'Explore the Barbero Maykol, Cero Yuyo and Tacuara Lab websites: web design projects from Tacuarembó, Uruguay.',
     heading: 'Projects',
-    intro: 'Two projects, built end to end: this site, and Cero Yuyo, my lawn care service in Tacuarembó. This is how I work: simple, fast and mobile-first.',
+    intro: 'Websites built end to end for businesses in Tacuarembó: simple, fast and mobile-first.',
     link: 'Read the case study',
     back: 'Back to Projects',
     invitation: {
@@ -68,7 +67,6 @@ export const caseStudies: CaseStudy[] = [
   {
     content: {
       es: {
-        cover: { src: ceroCover, alt: 'Gus con una desmalezadora al hombro, en la foto principal de Cero Yuyo.' },
         slug: 'cero-yuyo',
         title: 'Caso de estudio: Cero Yuyo | Tacuara Lab, Uruguay',
         description: 'Un sitio de una página para Cero Yuyo, mi servicio de corte de pasto en Tacuarembó, Uruguay: trabajos reales y contacto por WhatsApp.',
@@ -95,7 +93,6 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       en: {
-        cover: { src: ceroCover, alt: 'Gus holding a brush cutter over his shoulder in the Cero Yuyo hero photo.' },
         slug: 'cero-yuyo',
         title: 'Cero Yuyo case study | Tacuara Lab, Uruguay',
         description: 'A one-page site for Cero Yuyo, my lawn care service in Tacuarembó, Uruguay: real jobs and contact through WhatsApp.',
@@ -126,7 +123,6 @@ export const caseStudies: CaseStudy[] = [
   {
     content: {
       es: {
-        cover: { src: tacuaraCoverEs, alt: 'Inicio de Tacuara Lab en español: sitios web claros para negocios de Uruguay.' },
         slug: 'tacuara-lab',
         title: 'Caso de estudio: Tacuara Lab | Diseño web en Uruguay',
         description: 'Cómo hice el sitio de Tacuara Lab en Uruguay: español e inglés, navegación simple en el celular, precios a la vista y contacto directo por WhatsApp.',
@@ -148,7 +144,6 @@ export const caseStudies: CaseStudy[] = [
         buildNote: 'Hecho con Astro y Tailwind, alojado en Cloudflare.',
       },
       en: {
-        cover: { src: tacuaraCoverEn, alt: 'Tacuara Lab homepage in English: clear websites for businesses in Uruguay.' },
         slug: 'tacuara-lab',
         title: 'Tacuara Lab case study | Web design in Uruguay',
         description: 'How I built the Tacuara Lab website in Uruguay: Spanish and English, simple mobile navigation, upfront prices and direct contact through WhatsApp.',
@@ -176,3 +171,42 @@ export const caseStudies: CaseStudy[] = [
 export function caseStudyUrl(lang: Language, study: CaseStudy): string {
   return `${pageUrl(lang, 'projects')}${study.content[lang].slug}/`;
 }
+
+export interface ProjectCard {
+  name: string;
+  cover: ImageMetadata;
+  href: Record<Language, string>;
+  external?: boolean;
+  content: Record<Language, { summary: string; alt: string }>;
+}
+
+export const projectCards: ProjectCard[] = [
+  {
+    name: 'Barbero Maykol',
+    cover: barberoCover,
+    href: { es: 'https://barberomaykol.netlify.app/', en: 'https://barberomaykol.netlify.app/' },
+    external: true,
+    content: {
+      es: { summary: 'Sitio de una página para una barbería en Tacuarembó.', alt: 'Inicio de Barbero Maykol en el celular: nombre de la barbería y botón para reservar turno por WhatsApp.' },
+      en: { summary: 'One-page website for a barbershop in Tacuarembó.', alt: 'Barbero Maykol mobile homepage: the barbershop name and a button to book an appointment through WhatsApp.' },
+    },
+  },
+  {
+    name: 'Cero Yuyo',
+    cover: ceroCover,
+    href: { es: caseStudyUrl('es', caseStudies[0]), en: caseStudyUrl('en', caseStudies[0]) },
+    content: {
+      es: { summary: 'Sitio de un servicio de corte de pasto en Tacuarembó.', alt: 'Inicio de Cero Yuyo en el celular: corte de pasto y jardinería en Tacuarembó y presupuesto gratis por WhatsApp.' },
+      en: { summary: 'Website for a lawn care service in Tacuarembó.', alt: 'Cero Yuyo mobile homepage: lawn care and gardening in Tacuarembó and a free quote through WhatsApp.' },
+    },
+  },
+  {
+    name: 'Tacuara Lab',
+    cover: tacuaraCover,
+    href: { es: caseStudyUrl('es', caseStudies[1]), en: caseStudyUrl('en', caseStudies[1]) },
+    content: {
+      es: { summary: 'Sitio web de Tacuara Lab. Dos idiomas, carga rápida.', alt: 'Sitio de Tacuara Lab en el celular: caña verde y beneficios de un sitio web, con horarios, Google y diseño para celular.' },
+      en: { summary: "Tacuara Lab's website. Two languages, fast loading.", alt: 'Tacuara Lab mobile website: green bamboo and website benefits, including business hours, Google and mobile design.' },
+    },
+  },
+];

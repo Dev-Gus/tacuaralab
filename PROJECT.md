@@ -24,6 +24,8 @@ Home, Projects (grid + one case study page per project), Services & pricing, Abo
 - Privacy-friendly analytics
 
 ## Status
+- [x] Projects cards/covers (ES/EN), 2026-12-03: shared Home/Projects grid, Barbero Maykol external link and three 720×900 portrait WebP covers; original screenshots and capture script preserved.
+  Build/check, all 14 localized routes (200), 28 layouts at 320–1440px and CLS 0 passed; mobile Lighthouse medians (3/language) ES 97 / EN 99, Accessibility/Best Practices 100; INDEXABLE=false.
 - [x] Home sections restructure (ES/EN), 2026-12-02: duplicate benefits removed, package cards/compact process added and cane text widened; DESIGN.md updated.
   Build/check, 12 layouts, requested captures, preserved copy/Pricing and CLS 0 passed; mobile LH medians ES 99 / EN 97 (paired EN 98 vs unchanged 3452a25 95), Accessibility/Best Practices 100; EN 98 floor inconsistent on host; INDEXABLE=false.
 - [ ] Hero cane refinement (ES/EN), 2026-12-02: photo-guided fresh greens, four ridges/sprigs, 16-leaf crown and reserved clearance implemented; DESIGN.md updated; 100/100 Performance target not met on this host.
