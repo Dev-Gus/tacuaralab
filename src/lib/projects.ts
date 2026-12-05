@@ -37,7 +37,7 @@ export const projects = {
     title: 'Proyectos de diseño web en Uruguay | Tacuara Lab',
     description: 'Conocé los sitios de Barbero Maykol, Cero Yuyo y Tacuara Lab: proyectos de diseño web desde Tacuarembó, Uruguay.',
     heading: 'Proyectos',
-    intro: 'Sitios hechos de punta a punta para negocios de Tacuarembó: simples, rápidos y pensados para el celular.',
+    intro: 'Tres sitios que hice yo: simples, rápidos y pensados para el celular.',
     link: 'Ver el caso de estudio',
     back: 'Volver a Proyectos',
     invitation: {
@@ -51,7 +51,7 @@ export const projects = {
     title: 'Web design projects in Uruguay | Tacuara Lab',
     description: 'Explore the Barbero Maykol, Cero Yuyo and Tacuara Lab websites: web design projects from Tacuarembó, Uruguay.',
     heading: 'Projects',
-    intro: 'Websites built end to end for businesses in Tacuarembó: simple, fast and mobile-first.',
+    intro: 'Three sites I built: simple, fast, and made for mobile.',
     link: 'Read the case study',
     back: 'Back to Projects',
     invitation: {

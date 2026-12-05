@@ -24,6 +24,8 @@ Home, Projects (grid + one case study page per project), Services & pricing, Abo
 - Privacy-friendly analytics
 
 ## Status
+- [x] Pricing trust lines and Projects intro (ES/EN), 2026-12-05: owner-supplied copy added with existing styles; prices/presentation preserved; INDEXABLE=false.
+  npm ci, build/check, 14 routes (200/noindex) and 70 layouts at 320/390/768/1100/1440px passed; mobile Lighthouse medians (3/page): Home ES 95 / EN 96, Pricing ES 97 / EN 98; Home misses the requested 97 floor.
 - [x] Projects cards/covers (ES/EN), 2026-12-03: shared Home/Projects grid, Barbero Maykol external link and three 720×900 portrait WebP covers; original screenshots and capture script preserved.
   Build/check, all 14 localized routes (200), 28 layouts at 320–1440px and CLS 0 passed; mobile Lighthouse medians (3/language) ES 97 / EN 99, Accessibility/Best Practices 100; INDEXABLE=false.
 - [x] Home sections restructure (ES/EN), 2026-12-02: duplicate benefits removed, package cards/compact process added and cane text widened; DESIGN.md updated.
