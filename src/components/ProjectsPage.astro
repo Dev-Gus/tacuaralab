@@ -7,6 +7,10 @@ import ProjectInvitation from './ProjectInvitation.astro';
 interface Props { lang: Language }
 const { lang } = Astro.props;
 const text = projects[lang];
+const summaries: Record<Language, Record<string, string>> = {
+  es: { 'Barbero Maykol': 'Barbería · Tacuarembó · 1 página', 'Cero Yuyo': 'Corte de pasto · Tacuarembó', 'Tacuara Lab': 'Dos idiomas · carga rápida' },
+  en: { 'Barbero Maykol': 'Barbershop · Tacuarembó · 1 page', 'Cero Yuyo': 'Lawn care · Tacuarembó', 'Tacuara Lab': 'Two languages · fast loading' },
+};
 ---
 <div class="site-container">
 <div class="page-intro">
@@ -14,7 +18,7 @@ const text = projects[lang];
   <p class="mt-6 text-xl text-muted">{text.intro}</p>
 </div>
 <div class="projects-grid mt-12">
-  {projectCards.map(project => <ProjectCard lang={lang} project={project} />)}
+  {projectCards.map(project => <ProjectCard lang={lang} project={project} framed summary={summaries[lang][project.name]} />)}
 </div>
 </div>
 <ProjectInvitation lang={lang} fullBleed />

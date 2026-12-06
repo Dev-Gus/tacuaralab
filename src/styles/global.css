@@ -45,7 +45,7 @@
   h1 { font-size: clamp(2.5rem, 7vw, 4.5rem); line-height: 1; }
   h2 { font-size: clamp(2rem, 4.5vw, 3.25rem); }
   h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
-  a { text-underline-offset: 0.25em; }
+  a { text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
   img { border-radius: 0; }
   :focus-visible { outline: 3px solid var(--color-bamboo); outline-offset: 4px; }
 }
@@ -60,7 +60,8 @@
   .button-secondary { background: transparent; color: var(--color-bamboo); }
   .text-link { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: var(--color-bamboo); font-weight: 600; text-decoration: none; }
   .link-arrow { display: inline-block; text-decoration: none; }
-  .text-link:focus-visible .link-label { text-decoration: underline; }
+  .link-label { text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  .text-link:focus-visible .link-label { text-decoration-line: underline; }
   .text-link:focus-visible .link-arrow { transform: translateX(4px); }
   .button:active, .mobile-menu summary:active { transform: translateY(1px); }
   .project-cover { overflow: hidden; flex-shrink: 0; aspect-ratio: 4 / 5; margin-bottom: 1.5rem; border: 1px solid var(--color-line); }
@@ -83,7 +84,7 @@
     .button:active:hover, .mobile-menu summary:active:hover { transform: translateY(1px); }
     .text-link:hover { color: var(--color-ink); }
     .closing-band .text-link:hover { color: var(--color-surface); }
-    .text-link:hover .link-label { text-decoration: underline; }
+    .text-link:hover .link-label { text-decoration-line: underline; }
     .text-link:hover .link-arrow { transform: translateX(4px); }
     .project-card:hover .project-cover img { transform: scale(1.015); }
   }

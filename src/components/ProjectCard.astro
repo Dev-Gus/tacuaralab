@@ -3,16 +3,23 @@ import { Image } from 'astro:assets';
 import { projects, type ProjectCard as Project } from '../lib/projects';
 import type { Language } from '../lib/pages';
 
-interface Props { lang: Language; project: Project; headingLevel?: 'h2' | 'h3' }
-const { lang, project, headingLevel: Heading = 'h2' } = Astro.props;
+interface Props { lang: Language; project: Project; headingLevel?: 'h2' | 'h3'; framed?: boolean; summary?: string }
+const { lang, project, headingLevel: Heading = 'h2', framed = false, summary } = Astro.props;
 const content = project.content[lang];
 ---
-<article class="project-card flex flex-col">
+<article class:list={['project-card flex flex-col', { 'project-card--framed': framed }]}>
   <div class="project-cover">
   <Image src={project.cover} width={720} height={900} widths={[320, 480, 720]} sizes="(min-width: 1152px) 342px, (min-width: 900px) calc((100vw - 128px) / 3), (min-width: 472px) 440px, calc(100vw - 32px)" format="webp" quality={80} loading="lazy" decoding="async" alt={content.alt} class="aspect-[4/5] h-auto w-full shrink-0 object-cover" />
   </div>
+  {framed ? <div class="project-body">
+    <Heading class="project-title">{project.name}</Heading>
+    <p class="project-summary text-muted">{summary ?? content.summary}</p>
+    <a class="text-link project-stretched-link" href={project.href[lang]} target={project.external ? '_blank' : undefined} rel={project.external ? 'noopener noreferrer' : undefined}><span class="link-label">{project.external ? (lang === 'es' ? 'Visitar sitio' : 'Visit website') : projects[lang].link}
+      {project.external && <span class="sr-only">{lang === 'es' ? ' (se abre en una pestaña nueva)' : ' (opens in a new tab)'}</span>}</span><span class="link-arrow" aria-hidden="true">→</span></a>
+  </div> : <>
   <Heading class="project-title">{project.name}</Heading>
   <p class="mt-4 text-muted">{content.summary}</p>
   <a class="text-link mt-4" href={project.href[lang]} target={project.external ? '_blank' : undefined} rel={project.external ? 'noopener noreferrer' : undefined}><span class="link-label">{project.external ? (lang === 'es' ? 'Visitar sitio' : 'Visit website') : projects[lang].link}
     {project.external && <span class="sr-only">{lang === 'es' ? ' (se abre en una pestaña nueva)' : ' (opens in a new tab)'}</span>}</span><span class="link-arrow" aria-hidden="true">→</span></a>
+  </>}
 </article>

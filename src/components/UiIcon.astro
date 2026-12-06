@@ -1,0 +1,13 @@
+---
+interface Props { name: 'page' | 'pages' | 'check' | 'shield' | 'pencil' | 'sketch'; class?: string }
+const { name, class: className } = Astro.props;
+const paths = {
+  page: 'M6 3h9l4 4v14H6z M14 3v5h5 M9 12h7 M9 16h7',
+  pages: 'M8 7h12v14H8z M4 17V3h12 M11 11h6 M11 15h6',
+  check: 'm5 12 4 4L19 6',
+  shield: 'M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6z m-4 9 3 3 5-6',
+  pencil: 'm4 16 12-12 4 4L8 20H4z M13 7l4 4',
+  sketch: 'M3 4h18v13H3z M8 21h8 M12 17v4 M6 8h5 M6 11h3 M14 8h4v5h-4z',
+};
+---
+<svg class={className} width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false"><path d={paths[name]} /></svg>
