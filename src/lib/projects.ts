@@ -7,6 +7,9 @@ import homeEs from '../assets/tacuara-lab/tacuara-lab-home-es.webp';
 import servicesEs from '../assets/tacuara-lab/tacuara-lab-services-es.webp';
 import homeEn from '../assets/tacuara-lab/tacuara-lab-home-en.webp';
 import servicesEn from '../assets/tacuara-lab/tacuara-lab-services-en.webp';
+import barberoDesktop from '../assets/barbero-maykol/desktop.webp';
+import barberoMobile from '../assets/barbero-maykol/mobile.webp';
+import barberoServices from '../assets/barbero-maykol/services.webp';
 
 import barberoCover from '../assets/project-covers/barbero-maykol-mobile.webp';
 import ceroCover from '../assets/project-covers/cero-yuyo-mobile.webp';
@@ -24,6 +27,8 @@ export interface CaseStudyContent {
   screenshots?: { src: ImageMetadata; alt: string }[];
   facts?: { label: string; text: string }[];
   buildNote?: string;
+  liveSite?: string;
+  showInvitation?: boolean;
   images?: { src: ImageMetadata; alt: string; caption: string; phone?: boolean }[];
   sections?: { heading: string; text?: string; items?: string[] }[];
 }
@@ -166,6 +171,68 @@ export const caseStudies: CaseStudy[] = [
       },
     },
   },
+  {
+    content: {
+      es: {
+        slug: 'barbero-maykol',
+        title: 'Caso de estudio: Barbero Maykol | Tacuara Lab, Uruguay',
+        description: 'Sitio de una página para una barbería en Tacuarembó: reservas por WhatsApp, HTML y Tailwind CSS, alojado en Netlify.',
+        label: 'Caso de estudio',
+        heading: 'Barbero Maykol',
+        cardLabel: 'Caso de estudio',
+        summary: 'Sitio de una página para una barbería en Tacuarembó.',
+        intro: 'Sitio de una página para una barbería en Tacuarembó.',
+        liveSite: 'https://barberomaykol.netlify.app/',
+        showInvitation: false,
+        images: [
+          { src: barberoDesktop, alt: 'Inicio de Barbero Maykol en escritorio, con el botón Reservar turno por WhatsApp.', caption: 'Inicio del sitio · escritorio' },
+          { src: barberoMobile, alt: 'Inicio de Barbero Maykol en el celular, con el botón Reservar turno por WhatsApp.', caption: 'Inicio del sitio · celular', phone: true },
+          { src: barberoServices, alt: 'Sección Servicios del sitio de Barbero Maykol.', caption: 'Sección Servicios del sitio' },
+        ],
+        facts: [
+          { label: 'Rendimiento', text: '98' },
+          { label: 'Accesibilidad', text: '100' },
+          { label: 'Buenas prácticas', text: '100' },
+          { label: 'SEO', text: '100' },
+        ],
+        buildNote: 'PageSpeed Insights del sitio de Barbero Maykol, en móvil.',
+        sections: [
+          { heading: 'Qué hice', items: ['«Reservar turno» por WhatsApp como acción principal.', 'Servicios, galería, horarios y ubicación en la misma página.'] },
+          { heading: 'Cómo está hecho', text: 'HTML y Tailwind CSS, alojado en Netlify.' },
+          { heading: 'Permiso', text: 'El dueño dio permiso para mostrar el proyecto.' },
+        ],
+      },
+      en: {
+        slug: 'barbero-maykol',
+        title: 'Barbero Maykol case study | Tacuara Lab, Uruguay',
+        description: 'A one-page website for a barbershop in Tacuarembó: WhatsApp booking, HTML and Tailwind CSS, hosted on Netlify.',
+        label: 'Case study',
+        heading: 'Barbero Maykol',
+        cardLabel: 'Case study',
+        summary: 'One-page website for a barbershop in Tacuarembó.',
+        intro: 'A one-page website for a barbershop in Tacuarembó.',
+        liveSite: 'https://barberomaykol.netlify.app/',
+        showInvitation: false,
+        images: [
+          { src: barberoDesktop, alt: 'Barbero Maykol desktop homepage with the Reservar turno WhatsApp booking button.', caption: 'Website homepage · desktop' },
+          { src: barberoMobile, alt: 'Barbero Maykol phone homepage with the Reservar turno WhatsApp booking button.', caption: 'Website homepage · phone', phone: true },
+          { src: barberoServices, alt: 'Services section on the Barbero Maykol website.', caption: 'Website Services section' },
+        ],
+        facts: [
+          { label: 'Performance', text: '98' },
+          { label: 'Accessibility', text: '100' },
+          { label: 'Best Practices', text: '100' },
+          { label: 'SEO', text: '100' },
+        ],
+        buildNote: 'PageSpeed Insights for the Barbero Maykol website, on mobile.',
+        sections: [
+          { heading: 'What I did', items: ['Reservar turno on WhatsApp as the main action.', 'Services, gallery, opening hours and location on the same page.'] },
+          { heading: "How it's built", text: 'HTML and Tailwind CSS, hosted on Netlify.' },
+          { heading: 'Permission', text: 'The owner gave permission to show the project.' },
+        ],
+      },
+    },
+  },
 ];
 
 export function caseStudyUrl(lang: Language, study: CaseStudy): string {
@@ -184,8 +251,7 @@ export const projectCards: ProjectCard[] = [
   {
     name: 'Barbero Maykol',
     cover: barberoCover,
-    href: { es: 'https://barberomaykol.netlify.app/', en: 'https://barberomaykol.netlify.app/' },
-    external: true,
+    href: { es: caseStudyUrl('es', caseStudies[2]), en: caseStudyUrl('en', caseStudies[2]) },
     content: {
       es: { summary: 'Sitio de una página para una barbería en Tacuarembó.', alt: 'Inicio de Barbero Maykol en el celular: nombre de la barbería y botón para reservar turno por WhatsApp.' },
       en: { summary: 'One-page website for a barbershop in Tacuarembó.', alt: 'Barbero Maykol mobile homepage: the barbershop name and a button to book an appointment through WhatsApp.' },

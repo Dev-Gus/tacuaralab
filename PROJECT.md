@@ -24,6 +24,8 @@ Home, Projects (grid + one case study page per project), Services & pricing, Abo
 - Privacy-friendly analytics
 
 ## Status
+- [x] Barbero Maykol case study (ES/EN), 2026-12-06: shared template, three integrated-browser WebP captures, supplied/visible facts only and same-tab Home/Projects cards; INDEXABLE=false.
+  npm ci/build/check, 16 routes (200), 80 layouts and CLS 0 passed; mobile LH medians (5/page, ES/EN): case 100/100, Home 98/99 (previous 97/98), Projects 100/100 (previous 100/100); Accessibility 100; case Best Practices 96 (390px capture resolution).
 - [ ] Projects/Services/Contact redesign (ES/EN), 2026-12-06: framed single-link cards, package/trust/extras/process/sketch layouts and contact columns; two integrated-browser WebP captures; facts/prices/form and Home content/layout preserved; INDEXABLE=false.
   npm ci/build/check, 14 routes, 70 layouts, 6 axe pages and CLS 0 passed; mobile LH medians (5/page, ES/EN): Home 97/98, Projects 100/100, Services 99/100, Contact 100/100; Accessibility 100; original Home ES 99 baseline / 98 floor remains unmet.
 - [x] Mobile menu closing (ES/EN), 2026-12-06: matching 220ms fade/scale out, immediate pointer/keyboard blocking, safe reopen and immediate reduced-motion cancellation; INDEXABLE=false.

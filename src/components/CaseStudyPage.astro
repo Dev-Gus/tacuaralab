@@ -13,6 +13,7 @@ const content = study.content[lang];
   <p class="mb-6 text-sm font-semibold uppercase tracking-widest text-bamboo">{content.label}</p>
   <h1>{content.heading}</h1>
   {content.intro && <p class="mt-6 text-xl text-muted">{content.intro}</p>}
+  {content.liveSite && <a class="text-link mt-6" href={content.liveSite} target="_blank" rel="noopener noreferrer"><span class="link-label">{lang === 'es' ? 'Visitar sitio' : 'Visit website'}<span class="sr-only">{lang === 'es' ? ' (se abre en una pestaña nueva)' : ' (opens in a new tab)'}</span></span><span class="link-arrow" aria-hidden="true">→</span></a>}
 </div>
 {content.screenshots && <div class="my-8 grid max-w-3xl justify-items-center gap-8 md:grid-cols-2">
   {content.screenshots.map((image, index) => (
@@ -21,7 +22,7 @@ const content = study.content[lang];
 </div>}
 {content.images && <div class="my-8 max-w-3xl space-y-12">
   {content.images.map((image) => <figure>
-    <Image src={image.src} alt={image.alt} widths={image.phone ? [320, 480, 720] : [320, 640, 960, 1536]} sizes={image.phone ? '(max-width: 391px) calc(100vw - 32px), 360px' : '(min-width: 832px) 768px, (min-width: 640px) calc(100vw - 64px), calc(100vw - 32px)'} format="webp" loading="lazy" decoding="async" class={image.phone ? 'mx-auto h-auto w-full max-w-[360px]' : 'h-auto w-full'} />
+    <Image src={image.src} width={image.src.width} height={image.src.height} alt={image.alt} widths={image.phone ? [320, 480, 720] : [320, 640, 960, 1536]} sizes={image.phone ? '(max-width: 391px) calc(100vw - 32px), 360px' : '(min-width: 832px) 768px, (min-width: 640px) calc(100vw - 64px), calc(100vw - 32px)'} format="webp" loading="lazy" decoding="async" class={image.phone ? 'mx-auto h-auto w-full max-w-[360px]' : 'h-auto w-full'} />
     <figcaption class="mt-3 text-sm text-muted">{image.caption}</figcaption>
   </figure>)}
 </div>}
@@ -43,6 +44,6 @@ const content = study.content[lang];
     </ul>}
   </section>
 ))}
-<ProjectInvitation lang={lang} />
+{content.showInvitation !== false && <ProjectInvitation lang={lang} />}
 <a class="text-link mt-4" href={pageUrl(lang, 'projects')}><span class="link-label">{projects[lang].back}</span><span class="link-arrow" aria-hidden="true">→</span></a>
 </div>
