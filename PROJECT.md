@@ -24,6 +24,8 @@ Home, Projects (grid + one case study page per project), Services & pricing, Abo
 - Privacy-friendly analytics
 
 ## Status
+- [x] Services/Contact layout fixes (ES/EN), 2026-12-06: intrinsic package rows, responsive icon badges/prices/facts, single-divider trust → Boceto/Sketch → Custom, sticky desktop contact copy and measured 138px captcha slot; Home output unchanged; INDEXABLE=false.
+  npm ci/build/check, 16 routes (200), 80 overflow layouts, copy/form preservation, sticky checks and delayed live captcha/scrolling CLS 0 passed; mobile LH medians (5/page): Services ES/EN 100/100, Contact ES/EN 100/100 (HEAD baseline all 100), Accessibility 100.
 - [x] Barbero Maykol case study (ES/EN), 2026-12-06: shared template, three integrated-browser WebP captures, supplied/visible facts only and same-tab Home/Projects cards; INDEXABLE=false.
   npm ci/build/check, 16 routes (200), 80 layouts and CLS 0 passed; mobile LH medians (5/page, ES/EN): case 100/100, Home 98/99 (previous 97/98), Projects 100/100 (previous 100/100); Accessibility 100; case Best Practices 96 (390px capture resolution).
 - [ ] Projects/Services/Contact redesign (ES/EN), 2026-12-06: framed single-link cards, package/trust/extras/process/sketch layouts and contact columns; two integrated-browser WebP captures; facts/prices/form and Home content/layout preserved; INDEXABLE=false.
