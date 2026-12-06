@@ -2,6 +2,10 @@
 const menu = document.querySelector('.mobile-menu');
 const navigation = document.querySelector('#site-navigation');
 if (menu instanceof HTMLDetailsElement && navigation) {
+  const desktop = matchMedia('(min-width: 768px)');
+  const syncMenuAccess = () => { navigation.inert = !desktop.matches && !menu.open; };
+  menu.addEventListener('toggle', syncMenuAccess);
+  syncMenuAccess();
   navigation.addEventListener('click', event => {
     if (event.target instanceof Element && event.target.closest('a')) menu.open = false;
   });
@@ -11,7 +15,7 @@ if (menu instanceof HTMLDetailsElement && navigation) {
       menu.querySelector('summary')?.focus();
     }
   });
-  matchMedia('(min-width: 768px)').addEventListener('change', () => { menu.open = false; });
+  desktop.addEventListener('change', () => { menu.open = false; syncMenuAccess(); });
 }
 
 // Default HTML is visible. Only sections initially below the viewport opt in.

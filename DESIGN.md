@@ -15,6 +15,8 @@ The favicon uses the separately supplied thicker cane and larger leaf on a round
 
 Navigation uses the mono stack, uppercase labels, 0.1em tracking and no filled background. The active page retains `aria-current`, Ink text and a 2px Bamboo underline offset by 6px. Hover/focus grows the underline from the left. The language link uses the same type and a 1px Line divider. From 768–1023px, brand and language share the first row and all five navigation links share the second row. Below 768px, the brand, short ES/EN language link and 44px native disclosure control share one row; a single navigation list overlays below the header without shifting content. Its 220ms transform/opacity opening and three-line-to-X control need no JavaScript; a small script closes it on navigation/Escape (restoring control focus on Escape) and breakpoint changes. At widths up to 640px, navigation uses 0.6875rem with 0.04em tracking; links never wrap and retain 44px minimum height and width.
 
+Closing mirrors opening over 220ms: a zero-duration visibility switch waits until the transform/opacity fade finishes. Pointer events stop immediately; the enhancement script also makes closed mobile navigation inert, while desktop navigation remains accessible. Reopening cancels the delayed hide, and reduced motion explicitly cancels menu transitions immediately.
+
 Eyebrows use Muted, the mono stack, 0.75rem type, uppercase and 0.14em tracking. Closing-band labels use Paper. The mono stack is `ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace`.
 
 ## Type scale

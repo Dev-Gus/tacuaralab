@@ -24,6 +24,8 @@ Home, Projects (grid + one case study page per project), Services & pricing, Abo
 - Privacy-friendly analytics
 
 ## Status
+- [x] Mobile menu closing (ES/EN), 2026-12-06: matching 220ms fade/scale out, immediate pointer/keyboard blocking, safe reopen and immediate reduced-motion cancellation; INDEXABLE=false.
+  npm ci/build/check and 20 JS/no-JS close cases passed; Escape focus, live reduced motion, rapid reopen, link close, desktop access and stable layout/overflow verified.
 - [ ] Site-wide interaction polish (ES/EN), 2026-12-06: native mobile menu, shared hover/focus/press, text-only arrow underlines, clipped image hover and once-only reduced-motion-safe reveals implemented; INDEXABLE=false.
   npm ci/build/check, 14 routes (200), 70 layouts, keyboard/no-JS, live reduced motion and CLS 0 passed; mobile LH medians (5/page, ES/EN): Home 99/99 baseline → 96/97 final, Projects 100/100, Services 96/98, Accessibility 100; Home ≥98 target unmet (remaining TBT cause not isolated).
 - [x] Pricing trust lines and Projects intro (ES/EN), 2026-12-05: owner-supplied copy added with existing styles; prices/presentation preserved; INDEXABLE=false.
