@@ -20,7 +20,7 @@ const contact = whatsappUrl(text.message);
           <p class="text-xl text-muted">{text.subtitle}</p>
           <div class="hero-actions">
             <a class="button" href={contact}>{text.button}</a>
-            <a class="text-link" href={services}>{text.servicesButton}</a>
+            <a class="text-link" href={services}><span class="link-label">{text.servicesButton}</span><span class="link-arrow" aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
@@ -35,7 +35,7 @@ const contact = whatsappUrl(text.message);
     <div class="home-packages">
       {text.packages.items.map(item => <article class="card home-package"><h3>{item.heading}</h3><p>{item.text}</p></article>)}
     </div>
-    <a class="text-link mt-8" href={services}>{text.packages.link}</a>
+    <a class="text-link mt-8" href={services}><span class="link-label">{text.packages.link}</span><span class="link-arrow" aria-hidden="true">→</span></a>
     </div>
   </section>
   <section class="home-section home-process" aria-labelledby="process-title">
@@ -53,7 +53,7 @@ const contact = whatsappUrl(text.message);
     <div class="projects-grid mt-8">
       {projectCards.map(project => <ProjectCard lang={lang} project={project} headingLevel="h3" />)}
     </div>
-    <a class="text-link mt-8" href={pageUrl(lang, 'projects')}>{text.proof.button}</a>
+    <a class="text-link mt-8" href={pageUrl(lang, 'projects')}><span class="link-label">{text.proof.button}</span><span class="link-arrow" aria-hidden="true">→</span></a>
     </div>
   </section>
   <section class="home-closing closing-band" aria-labelledby="closing-title">

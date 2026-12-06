@@ -24,6 +24,8 @@ Home, Projects (grid + one case study page per project), Services & pricing, Abo
 - Privacy-friendly analytics
 
 ## Status
+- [ ] Site-wide interaction polish (ES/EN), 2026-12-06: native mobile menu, shared hover/focus/press, text-only arrow underlines, clipped image hover and once-only reduced-motion-safe reveals implemented; INDEXABLE=false.
+  npm ci/build/check, 14 routes (200), 70 layouts, keyboard/no-JS, live reduced motion and CLS 0 passed; mobile LH medians (5/page, ES/EN): Home 99/99 baseline → 96/97 final, Projects 100/100, Services 96/98, Accessibility 100; Home ≥98 target unmet (remaining TBT cause not isolated).
 - [x] Pricing trust lines and Projects intro (ES/EN), 2026-12-05: owner-supplied copy added with existing styles; prices/presentation preserved; INDEXABLE=false.
   npm ci, build/check, 14 routes (200/noindex) and 70 layouts at 320/390/768/1100/1440px passed; mobile Lighthouse medians (3/page): Home ES 95 / EN 96, Pricing ES 97 / EN 98; Home misses the requested 97 floor.
 - [x] Projects cards/covers (ES/EN), 2026-12-03: shared Home/Projects grid, Barbero Maykol external link and three 720×900 portrait WebP covers; original screenshots and capture script preserved.

@@ -35,7 +35,12 @@ const fullWidth = !localizedPaths && (page === 'home' || page === 'services' || 
           </svg>
           Tacuara Lab
         </a>
-        <nav class="site-navigation" aria-label={text.navigation}>
+        <details class="mobile-menu">
+          <summary aria-label={lang === 'es' ? 'Abrir menú' : 'Open menu'} aria-controls="site-navigation">
+            <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+          </summary>
+        </details>
+        <nav id="site-navigation" class="site-navigation" aria-label={text.navigation}>
           <ul class="site-nav-list">
             {pageIds.map((id) => (
               <li><a class="nav-link" href={pageUrl(lang, id)} aria-current={id === page ? 'page' : undefined}>{pages[lang][id].title}</a></li>
@@ -47,8 +52,8 @@ const fullWidth = !localizedPaths && (page === 'home' || page === 'services' || 
           href={paths[otherLang]}
           lang={otherLang}
           hreflang={otherLang}
-          aria-label={text.switchLanguage}
-        >{otherLang === 'es' ? 'Español' : 'English'}</a>
+          aria-label={`${otherLang.toUpperCase()}: ${text.switchLanguage}`}
+        ><span class="language-full">{otherLang === 'es' ? 'Español' : 'English'}</span><span class="language-short" aria-hidden="true">{otherLang.toUpperCase()}</span></a>
       </div>
     </header>
     <main id="content" tabindex="-1" class:list={['site-main flex-1', { 'site-container': !fullWidth, 'home-main': page === 'home', 'services-main': page === 'services', 'about-main': page === 'about', 'projects-main': page === 'projects' && fullWidth }]}>
@@ -60,5 +65,8 @@ const fullWidth = !localizedPaths && (page === 'home' || page === 'services' || 
         <p class="text-muted">{text.footer}</p>
       </div>
     </footer>
+    <script>
+      import '../scripts/interactions.js';
+    </script>
   </body>
 </html>

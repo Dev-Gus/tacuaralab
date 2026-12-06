@@ -13,7 +13,7 @@ The favicon uses the separately supplied thicker cane and larger leaf on a round
 
 ## Header and labels
 
-Navigation uses the mono stack, uppercase labels, 0.1em tracking and no filled background. The active page retains `aria-current`, Ink text and a 2px Bamboo underline offset by 6px. The language link uses the same type and a 1px Line divider. Below 1024px, brand and language share the first row and all five navigation links share the second row. At widths up to 640px, navigation uses 0.6875rem with 0.04em tracking; links never wrap and retain 44px minimum height and width.
+Navigation uses the mono stack, uppercase labels, 0.1em tracking and no filled background. The active page retains `aria-current`, Ink text and a 2px Bamboo underline offset by 6px. Hover/focus grows the underline from the left. The language link uses the same type and a 1px Line divider. From 768–1023px, brand and language share the first row and all five navigation links share the second row. Below 768px, the brand, short ES/EN language link and 44px native disclosure control share one row; a single navigation list overlays below the header without shifting content. Its 220ms transform/opacity opening and three-line-to-X control need no JavaScript; a small script closes it on navigation/Escape (restoring control focus on Escape) and breakpoint changes. At widths up to 640px, navigation uses 0.6875rem with 0.04em tracking; links never wrap and retain 44px minimum height and width.
 
 Eyebrows use Muted, the mono stack, 0.75rem type, uppercase and 0.14em tracking. Closing-band labels use Paper. The mono stack is `ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace`.
 
@@ -39,7 +39,9 @@ One filled primary action per section or independent service package. Buttons us
 
 Home, Services, Projects and About end in a full-width Bamboo band outside the content container, with content aligned inside the shared container. Text and secondary links use Paper; the inverted button uses Paper with Bamboo text and square corners. Focus outlines in these bands use Paper.
 
-No shadows or transitions. Gradients, animation and rounded cane joints are limited to the decorative Home benefits cane described below. Images have square corners; form inputs and the textarea have square corners.
+No shadows. Interaction transitions animate transform/opacity only: 220ms button lifts/presses, separate decorative link arrows moving 4px, underline growth and a clipped 1.015 image scale on project-card hover/focus. Hover rules require a hover-capable pointer; palette color changes are immediate. Sections initially below the viewport reveal once over 450ms from 14px down, using a dependency-free IntersectionObserver for consistent once-only playback rather than reversible CSS scroll timelines; it starts a CSS keyframe only on entry, with no initial hide/setup pass or child stagger. Content is visible without JavaScript, and live reduced-motion changes cancel reveals and disable interaction motion. Hero, cane, facts strip and initial-viewport/LCP content never receive reveals. Gradients and rounded cane joints remain limited to the decorative Home benefits cane described below. Images have square corners; form inputs and the textarea have square corners.
+
+Reveal setup waits for wheel, pointer or keyboard input before reading the viewport boundary, then initializes its observer on the first scroll. This avoids synchronous layout during initial load. Programmatic scrolling before input keeps content visible without a reveal; restored and hash-positioned pages retain the viewport boundary visible at first input.
 
 ## Home benefits cane
 

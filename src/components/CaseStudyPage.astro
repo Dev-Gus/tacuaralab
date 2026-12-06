@@ -44,5 +44,5 @@ const content = study.content[lang];
   </section>
 ))}
 <ProjectInvitation lang={lang} />
-<a class="text-link mt-4" href={pageUrl(lang, 'projects')}>{projects[lang].back}</a>
+<a class="text-link mt-4" href={pageUrl(lang, 'projects')}><span class="link-label">{projects[lang].back}</span><span class="link-arrow" aria-hidden="true">→</span></a>
 </div>
