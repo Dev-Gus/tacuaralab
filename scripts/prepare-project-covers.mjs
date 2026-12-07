@@ -1,31 +1,29 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { createRequire } from 'node:module';
+import { launchBrowser, serveDist, readyPage, captureInGap, saveWebp, root } from './screenshot-utils.mjs';
 
-// Originals stay outside the repository. Reuse the screenshot pipeline's Sharp
-// dependency and asset directory without overwriting its legacy 16:9 captures.
-const root = fileURLToPath(new URL('../', import.meta.url));
-const loadDependency = createRequire(new URL('../package.json', import.meta.url));
-const sharp = loadDependency('sharp');
-const source = process.argv[2];
-if (!source) throw new Error('Usage: node scripts/prepare-project-covers.mjs <screenshot-directory>');
-const output = path.join(root, 'src/assets/project-covers');
-await fs.mkdir(output, { recursive: true });
-
-for (const name of ['barbero-maykol', 'cero-yuyo', 'tacuara-lab']) {
-  const input = sharp(path.resolve(source, `${name}.png`));
-  const { width, height } = await input.metadata();
-  if (width !== 750 || height !== 1334) throw new Error(`Expected 750×1334: ${name}.png`);
-  // Fit the full width; anchor at the very top (4:5 before resizing).
-  const portrait = input.resize(720, 900, { fit: 'cover', position: 'top' });
-  let buffer;
-  for (const quality of [80, 78, 76, 74, 72]) {
-    buffer = await portrait.clone().webp({ quality, effort: 6 }).toBuffer();
-    if (buffer.length < 60000) break;
+// Fresh browser renders only: no old cropped covers or supplied PNG inputs.
+const server = await serveDist();
+let browser;
+try {
+  browser = await launchBrowser();
+  const output = path.join(root, 'src/assets/project-covers');
+  await fs.mkdir(output, { recursive: true });
+  for (const [name, url] of [
+    ['tacuara-lab', `${server.base}/es/`],
+    ['cero-yuyo', 'https://cero-yuyo.tacuaralab.workers.dev/'],
+    ['barbero-maykol', 'https://barberomaykol.netlify.app/'],
+  ]) {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'es-UY', reducedMotion: 'reduce' });
+    try {
+      const page = await context.newPage();
+      await readyPage(page, url);
+      const { image, crop } = await captureInGap(page, 390, 487.5, 720 / 390);
+      await saveWebp(image, path.join(output, `${name}-mobile.webp`), 60000);
+      console.log(JSON.stringify({ name, source: name === 'tacuara-lab' ? 'local dist /es/' : url, ...crop }));
+    } finally { await context.close(); }
   }
-  if (buffer.length >= 60000) throw new Error(`Cover exceeds 60 KB: ${name}`);
-  const filename = path.join(output, `${name}-mobile.webp`);
-  await fs.writeFile(filename, buffer);
-  console.log(`${path.relative(root, filename)}: 720×900, ${buffer.length} bytes`);
+} finally {
+  if (browser) await browser.close();
+  await server.close();
 }

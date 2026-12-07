@@ -24,6 +24,9 @@ Home, Projects (grid + one case study page per project), Services & pricing, Abo
 - Privacy-friendly analytics
 
 ## Status
+- [x] Social sharing and screenshot refresh (ES/EN), 2026-12-07: one language-neutral 1200×630 PNG with reproducible Playwright/Sharp generator; production-domain OG/Twitter metadata in the shared head; fresh mobile project covers with measured clear crop edges; refreshed Home/Services case-study images with complete hero/package boundaries; 404 favicon links. No Cloudflare configuration changes.
+  Validation: Node 24.22.1 / npm 11.19.1; Astro check 0 errors/warnings/hints. Default, `INDEXABLE=true` + `main`, and `INDEXABLE=true` + `astro-rebuild` builds pass, followed by a final no-variable build. All modes have OG/Twitter images and production canonicals/alternates on 16/16 content pages; only production emits the 16-URL sitemap and allows robots. Preview modes stay noindex with no sitemap; root 301, workers.dev noindex and 404 favicons verified. PNG: 9,718 bytes. All three 720×900 covers and four complete-boundary case-study images opened and visually checked; no cut text/buttons or old navigation/Services layout.
+- [x] Clean-install repair, 2026-12-07: restored the exact two optional `@emnapi/core` / `@emnapi/runtime` lock entries removed by `6ee7d2c`; package.json unchanged. Node 24.22.1 / bundled npm 11.19.1 clean install and baseline build pass, with 0 vulnerabilities.
 - [x] Indexing is production-only (`INDEXABLE=true` plus `WORKERS_CI_BRANCH=main`); previews stay noindex, with a 301 root redirect to /es/ and workers.dev noindex headers.
 - [x] Tax wording RESOLVED: DGI replied on 2026-12-01 that IVA mínimo literal E does not charge IVA; Services keeps "Precio final, sin IVA adicional" / "Final price. No VAT added." The only open tax item is asking dacontri@dgi.gub.uy how to invoice a 50/50 payment.
 - [x] Services/Contact layout fixes (ES/EN), 2026-12-06: intrinsic package rows, responsive icon badges/prices/facts, single-divider trust → Boceto/Sketch → Custom, sticky desktop contact copy and measured 138px captcha slot; Home output unchanged; INDEXABLE=false.
@@ -81,8 +84,7 @@ Home, Projects (grid + one case study page per project), Services & pricing, Abo
   - Niche (leaning, not final): private dental and physio practices in Tacuarembó. Top prospects to contact first: four businesses chosen from a local scan.
   - Offer: keep launch prices US$200 (Presencia) and US$350 (Sitio completo); list US$250 / US$450. First 5 clients get launch price in exchange for a testimonial and portfolio permission.
   - Sales approach: a custom mockup of the prospect's site is shown before they pay, only after they reply to a first message.
-  - Case study: no fake client projects. The Projects page shows the Tacuara Lab site as an honest self-project plus a block inviting the first client. Lighthouse numbers are re-checked on the final domain before being quoted.
-  - Order of work: finish Phase 2 (photo, case study, layout check), then build one reusable dental/physio template, then mockups and outreach, then Phase 3, then Phase 4.
+  - Case studies: no fake client projects. Projects shows Tacuara Lab and Cero Yuyo as honest self-projects, plus Barbero Maykol, with localized case-study links and the first-client invitation. Tacuara Lab Lighthouse numbers still need measurement on the final domain before publication.
   - Phase 3 to-do: build and test a reusable client contact form template before client #1.
 - [x] Lighthouse mobile after housekeeping: Performance 100, Accessibility 100, Best Practices 100, SEO 100.
 - [x] Cleanup: removed the wordmark period; Node engine >=22.23.4, deployment pin 24.22.1.
@@ -100,8 +102,10 @@ Home, Projects (grid + one case study page per project), Services & pricing, Abo
 - [x] Phase 2: Services and pricing page (ES/EN): approved packages, localized routes/metadata and exact content; build/check passed; no peso prices; approved tax wording recorded above.
 - [x] English package names: Presence / Full site / Custom; Spanish names preserved; routes and build/check passed.
 - [ ] Phase 3: features (form, WhatsApp, estimator, ES/EN, SEO, analytics)
-- [ ] Phase 4: launch checklist
-  - Regenerate case study screenshots after pricing/copy is final (scripts/capture-case-study-screenshots.mjs).
+- [ ] Phase 4: launch checklist — in progress.
+  - Done: production-only indexing (`INDEXABLE=true` and `WORKERS_CI_BRANCH=main`), with previews noindex, blocked robots, production-only sitemaps and the 301 root redirect.
+  - In progress: social image, clean project covers and current-design case-study screenshots. Local asset refresh is implemented above; build-mode and visual verification are recorded with this task.
+  - Regeneration: `scripts/generate-social-image.mjs`, `scripts/prepare-project-covers.mjs` (fresh live/local captures), and `scripts/capture-case-study-screenshots.mjs` (Home/Services ES/EN).
 
 ## Rules for agents
 Read this file first. Update Status when you finish something. Commit after each task.

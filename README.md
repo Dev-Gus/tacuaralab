@@ -1,7 +1,7 @@
-# Tacuara Lab — Phase 1
+# Tacuara Lab
 
-Static Astro + Tailwind foundation with strict TypeScript. No React, client-side
-scripts, real marketing content, forms, analytics, or pricing in this phase.
+Static bilingual Astro + Tailwind portfolio with strict TypeScript, localized
+case studies, Services/pricing and a WhatsApp-first contact page and form.
 
 ## Local development
 
@@ -22,28 +22,40 @@ npm run preview
 Astro's checker on Windows.
 
 After pricing or copy changes, run `npm ci` and `npm run build`; prepare the capture tool with `npm exec --yes --package=playwright -- playwright --version` (Google Chrome must be installed).
-Run `node scripts/capture-case-study-screenshots.mjs` to regenerate the four 390×844 @2x screenshots and three card covers from the local build; set `CHROME_PATH` or `PLAYWRIGHT_MODULE` if needed.
-Add `--covers-only` to refresh just the card covers. Tacuara Lab covers capture the complete header and hero at 1024px wide, ending after the hero buttons; the full capture fits inside 800×450 on the existing page background without cutting text.
+Run `node scripts/capture-case-study-screenshots.mjs` to regenerate the four mobile Home/Services screenshots (ES/EN) from the local build; set `CHROME_PATH` or `PLAYWRIGHT_MODULE` if needed. Captures are 390px wide at 2× density and end after the complete Home hero or first Services package, including its button.
 Run `npm run build` again and review both languages before committing the updated WebP files in `src/assets/tacuara-lab/` and `src/assets/project-covers/`.
 
-The current Home and Projects cards use separate portrait covers. Run
-`node scripts/prepare-project-covers.mjs "C:/path/to/cover-shots"` with the three
-750×1334 originals (`barbero-maykol.png`, `cero-yuyo.png`, `tacuara-lab.png`).
-Sharp crops from the top to 4:5 and exports 720×900 WebP at quality 80 (lowered
-only if needed to stay below 60,000 bytes) in `src/assets/project-covers/*-mobile.webp`.
-Keep the PNG originals outside the repository. Astro imports these covers and
-generates responsive 320/480/720w WebP versions for the shared `ProjectCard`.
-The screenshot command above and its `--covers-only` option still generate the
-legacy 16:9 captures; they do not overwrite these portrait covers or their inputs.
+Run `node scripts/prepare-project-covers.mjs` for the three 720×900 portrait
+WebP covers used by Home and Projects. It freshly renders Tacuara Lab from
+`dist/es/`, Cero Yuyo from `https://cero-yuyo.tacuaralab.workers.dev/`, and
+Barbero Maykol from `https://barberomaykol.netlify.app/`, at 390px mobile width.
+Both capture scripts wait for fonts and images, measure text/element boxes at
+the intended bottom edge, and move the crop to the nearest gap above it with
+6px clearance. Portrait covers retain their proportions by extending the last
+empty pixel row to 720×900; no text or button is cropped or stretched. They stay
+below 60,000 bytes. No old cover or original PNG is used as input. Legacy 16:9
+files remain untouched. Astro generates responsive 320/480/720w card images.
 
-`INDEXABLE` in `src/data/site.ts` defaults to `false` (noindex, blocked robots, no sitemap); flip to `true` in Phase 4 only to allow indexing and emit `/sitemap.xml` with ES/EN alternates.
+Run `node scripts/generate-social-image.mjs` to regenerate the language-neutral
+1200×630 PNG at `public/og/tacuara-lab-og.png` (under 250,000 bytes). It reuses
+the header cane mark and self-hosted wordmark font through Playwright/Sharp.
+The shared head always uses the production-domain social image and canonical.
+
+Indexing requires **both** `INDEXABLE=true` and `WORKERS_CI_BRANCH=main`.
+Other builds stay noindex, block robots and omit sitemaps. Production builds
+emit `/sitemap-index.xml` and its localized sitemap with ES/EN/x-default alternates.
+This gate is in `src/data/indexing.ts`; it does not require editing source to enable.
+After a build, run `node scripts/verify-seo-build.mjs` to verify preview indexing,
+all 16 canonical/alternate/social tags, image dimensions, the redirect and 404
+favicons. For a build made with `INDEXABLE=true` and `WORKERS_CI_BRANCH=main`,
+pass `--indexable` instead to verify production indexing and all 16 sitemap URLs.
 
 ## Routes
 
 - Spanish: `/es`, `/es/proyectos`, `/es/servicios`, `/es/sobre`, `/es/contacto`.
 - English: `/en`, `/en/projects`, `/en/services`, `/en/about`, `/en/contact`.
 - `/` redirects to `/es`. Astro emits an HTML redirect for local static previews;
-  Cloudflare Workers static assets use `public/_redirects` for an HTTP 302.
+  Cloudflare Workers static assets use `public/_redirects` for an HTTP 301.
 - Every language link points to the matching page using `src/lib/pages.ts`.
 
 ## Cloudflare Workers static assets
@@ -70,6 +82,5 @@ Run the build command before deploying. For Git-connected Workers builds, select
 
 ## Design and scope
 
-See `DESIGN.md` for the proposed palette (pending approval), system font,
-spacing scale, and shared styles. Page content remains placeholder-only.
-Phase 2–4 features in `PROJECT.md` are outside this task.
+See `DESIGN.md` for the approved palette, self-hosted heading font, spacing scale
+and shared styles. `PROJECT.md` records current status and remaining launch work.
