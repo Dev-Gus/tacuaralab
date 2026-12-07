@@ -24,6 +24,8 @@ Home, Projects (grid + one case study page per project), Services & pricing, Abo
 - Privacy-friendly analytics
 
 ## Status
+- [x] Indexing is production-only (`INDEXABLE=true` plus `WORKERS_CI_BRANCH=main`); previews stay noindex, with a 301 root redirect to /es/ and workers.dev noindex headers.
+- [x] Tax wording RESOLVED: DGI replied on 2026-12-01 that IVA mínimo literal E does not charge IVA; Services keeps "Precio final, sin IVA adicional" / "Final price. No VAT added." The only open tax item is asking dacontri@dgi.gub.uy how to invoice a 50/50 payment.
 - [x] Services/Contact layout fixes (ES/EN), 2026-12-06: intrinsic package rows, responsive icon badges/prices/facts, single-divider trust → Boceto/Sketch → Custom, sticky desktop contact copy and measured 138px captcha slot; Home output unchanged; INDEXABLE=false.
   npm ci/build/check, 16 routes (200), 80 overflow layouts, copy/form preservation, sticky checks and delayed live captcha/scrolling CLS 0 passed; mobile LH medians (5/page): Services ES/EN 100/100, Contact ES/EN 100/100 (HEAD baseline all 100), Accessibility 100.
 - [x] Barbero Maykol case study (ES/EN), 2026-12-06: shared template, three integrated-browser WebP captures, supplied/visible facts only and same-tab Home/Projects cards; INDEXABLE=false.
@@ -53,7 +55,7 @@ Home, Projects (grid + one case study page per project), Services & pricing, Abo
 - [x] Tacuara Lab Projects cover fix (ES/EN), 2026-11-24: matching framed 16:9 covers, complete hero captures and documented covers-only reruns; build, check and mobile audits passed.
 - [x] Projects/case study polish (ES/EN), 2026-11-24: tighter spacing, single-row mobile navigation, localized WebP covers and portable capture script; layout, build/check and mobile audits passed.
 - [x] Projects copy and Tacuara Lab case study redesign (ES/EN), 2026-11-24: supplied copy, responsive local screenshots, open facts and build note; build/check and mobile audits passed; noindex retained.
-- [x] SEO + structured data done (2026-11-24); `INDEXABLE` defaults to `false`, flip to `true` in Phase 4 only.
+- [x] SEO + structured data done (2026-11-24); indexing defaults to false and requires both `INDEXABLE=true` and `WORKERS_CI_BRANCH=main`.
 - [x] Header logo mark and favicon set (ES/EN), 2026-11-23: decorative 28px cane, HTML wordmark and SVG/PNG/Apple icons; responsive navigation, accessibility, build/check and mobile audits passed.
 - [x] Case study and Home Projects fixes (ES/EN), 2026-11-23: removed repeated section eyebrows, aligned hero labels and applied exact Home Projects copy/links; build/check and browser audits passed.
 - [x] Cero Yuyo case study (ES/EN), 2026-11-23: typed shared case study, project cards and three original supplied images with responsive WebP output; build/check, layouts and mobile audits passed.
@@ -80,8 +82,7 @@ Home, Projects (grid + one case study page per project), Services & pricing, Abo
   - Offer: keep launch prices US$200 (Presencia) and US$350 (Sitio completo); list US$250 / US$450. First 5 clients get launch price in exchange for a testimonial and portfolio permission.
   - Sales approach: a custom mockup of the prospect's site is shown before they pay, only after they reply to a first message.
   - Case study: no fake client projects. The Projects page shows the Tacuara Lab site as an honest self-project plus a block inviting the first client. Lighthouse numbers are re-checked on the final domain before being quoted.
-  - Order of work: finish Phase 2 (photo, case study, layout check), then build one reusable dental/physio template, then mockups and outreach, then Phase 3, then Phase 4 after the accountant answers.
-  - Open items: the owner is not registered yet and needs an accountant before the first payment (registration, whether prices include IVA, which exchange rate applies, how to invoice a 50/50 payment). The pricing page must NOT state anything about IVA/taxes until the accountant answers, and must not go live (Phase 4) until this is resolved.
+  - Order of work: finish Phase 2 (photo, case study, layout check), then build one reusable dental/physio template, then mockups and outreach, then Phase 3, then Phase 4.
   - Phase 3 to-do: build and test a reusable client contact form template before client #1.
 - [x] Lighthouse mobile after housekeeping: Performance 100, Accessibility 100, Best Practices 100, SEO 100.
 - [x] Cleanup: removed the wordmark period; Node engine >=22.23.4, deployment pin 24.22.1.
@@ -96,7 +97,7 @@ Home, Projects (grid + one case study page per project), Services & pricing, Abo
 - [x] Phase 2: Projects page and shared typed case study template (ES/EN), with honest self-project, first-client invitation and localized metadata/links; routes and build/check passed.
 - [ ] Self-project results and Lighthouse numbers: pending measurement on tacuaralab.com; no Results section or performance figures published in the case study.
 - [x] Phase 2: About page (ES/EN), initially with an optional photo slot; localized routes, metadata, content and build/check passed; portrait added in the later visual pass.
-- [x] Phase 2: Services and pricing page (ES/EN): approved packages, localized routes/metadata and exact content; build/check passed; no peso prices or tax claims.
+- [x] Phase 2: Services and pricing page (ES/EN): approved packages, localized routes/metadata and exact content; build/check passed; no peso prices; approved tax wording recorded above.
 - [x] English package names: Presence / Full site / Custom; Spanish names preserved; routes and build/check passed.
 - [ ] Phase 3: features (form, WhatsApp, estimator, ES/EN, SEO, analytics)
 - [ ] Phase 4: launch checklist

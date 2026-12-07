@@ -9,16 +9,17 @@ interface Props {
   path: string;
   localizedPaths?: Record<Language, string>;
   structuredData?: Record<string, unknown>[];
+  noindex?: boolean;
 }
 
-const { lang, title, description, path, localizedPaths, structuredData = [] } = Astro.props;
+const { lang, title, description, path, localizedPaths, structuredData = [], noindex = false } = Astro.props;
 const locales = { es: 'es_UY', en: 'en_US' };
 const otherLang = lang === 'es' ? 'en' : 'es';
 ---
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 {description && <meta name="description" content={description} />}
-{!INDEXABLE && <meta name="robots" content="noindex, nofollow" />}
+{(noindex || !INDEXABLE) && <meta name="robots" content="noindex, nofollow" />}
 <title>{title}</title>
 <link rel="canonical" href={absoluteUrl(path)} />
 {localizedPaths && <>

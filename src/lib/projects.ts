@@ -1,4 +1,5 @@
 import { pageUrl, type Language } from './pages';
+import { projectSlugs } from '../data/projectSlugs';
 import type { ImageMetadata } from 'astro';
 import desktop from '../assets/cero-yuyo/cero-yuyo-desktop.png';
 import mobile from '../assets/cero-yuyo/cero-yuyo-mobile.png';
@@ -72,7 +73,7 @@ export const caseStudies: CaseStudy[] = [
   {
     content: {
       es: {
-        slug: 'cero-yuyo',
+        slug: projectSlugs.ceroYuyo.es,
         title: 'Caso de estudio: Cero Yuyo | Tacuara Lab, Uruguay',
         description: 'Un sitio de una página para Cero Yuyo, mi servicio de corte de pasto en Tacuarembó, Uruguay: trabajos reales y contacto por WhatsApp.',
         label: 'Caso de estudio · Proyecto propio',
@@ -98,7 +99,7 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       en: {
-        slug: 'cero-yuyo',
+        slug: projectSlugs.ceroYuyo.en,
         title: 'Cero Yuyo case study | Tacuara Lab, Uruguay',
         description: 'A one-page site for Cero Yuyo, my lawn care service in Tacuarembó, Uruguay: real jobs and contact through WhatsApp.',
         label: 'Case study · Own project',
@@ -128,7 +129,7 @@ export const caseStudies: CaseStudy[] = [
   {
     content: {
       es: {
-        slug: 'tacuara-lab',
+        slug: projectSlugs.tacuaraLab.es,
         title: 'Caso de estudio: Tacuara Lab | Diseño web en Uruguay',
         description: 'Cómo hice el sitio de Tacuara Lab en Uruguay: español e inglés, navegación simple en el celular, precios a la vista y contacto directo por WhatsApp.',
         label: 'Caso de estudio · Proyecto propio',
@@ -149,7 +150,7 @@ export const caseStudies: CaseStudy[] = [
         buildNote: 'Hecho con Astro y Tailwind, alojado en Cloudflare.',
       },
       en: {
-        slug: 'tacuara-lab',
+        slug: projectSlugs.tacuaraLab.en,
         title: 'Tacuara Lab case study | Web design in Uruguay',
         description: 'How I built the Tacuara Lab website in Uruguay: Spanish and English, simple mobile navigation, upfront prices and direct contact through WhatsApp.',
         label: 'Case study · Own project',
@@ -174,7 +175,7 @@ export const caseStudies: CaseStudy[] = [
   {
     content: {
       es: {
-        slug: 'barbero-maykol',
+        slug: projectSlugs.barberoMaykol.es,
         title: 'Caso de estudio: Barbero Maykol | Tacuara Lab, Uruguay',
         description: 'Sitio de una página para una barbería en Tacuarembó: reservas por WhatsApp, HTML y Tailwind CSS, alojado en Netlify.',
         label: 'Caso de estudio',
@@ -203,7 +204,7 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       en: {
-        slug: 'barbero-maykol',
+        slug: projectSlugs.barberoMaykol.en,
         title: 'Barbero Maykol case study | Tacuara Lab, Uruguay',
         description: 'A one-page website for a barbershop in Tacuarembó: WhatsApp booking, HTML and Tailwind CSS, hosted on Netlify.',
         label: 'Case study',
