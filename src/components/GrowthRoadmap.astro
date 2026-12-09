@@ -1,0 +1,77 @@
+---
+import CaneFoliage from './CaneFoliage.astro';
+import { growthRoadmap } from '../lib/growthRoadmap';
+import type { Language } from '../lib/pages';
+
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const text = growthRoadmap[lang];
+---
+<aside class="growth-roadmap" aria-labelledby="roadmap-title">
+  <h2 id="roadmap-title">{text.heading}</h2>
+  <ol class="cane" role="list">
+    {text.rows.map((row, index) => (
+      <li class={`cane-row cane-${row.stage}`}>
+        <span class="seg" aria-hidden="true">
+          <i></i>
+          {row.stage === 'far' && [0, 1, 2].map(layer => (
+            <span class="leaf-crown leaf-layer" style={`--layer: ${4 + layer}`}>
+              <CaneFoliage layer={layer} />
+            </span>
+          ))}
+          <span class="leaf-sprig leaf-layer" style={`--layer: ${3 - index}`}>
+            <CaneFoliage sprig={index} mirror={index % 2 === 1} />
+          </span>
+        </span>
+        <div>
+          <h3>{row.heading}</h3>
+          <p class="roadmap-description">{row.text}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</aside>
+
+<style>
+  .growth-roadmap {
+    min-width: 0;
+    --cane-stalk: #66ad42;
+    --cane-stalk-light: #6db548;
+    --cane-stalk-shade: #5d9f3b;
+    --cane-highlight: #a9d97d;
+    --cane-node: #3f7a2e;
+    --cane-leaf: #4e9b3a;
+    --cane-leaf-bright: #8ccb4a;
+  }
+  h2 { font-size: clamp(2rem, 3vw, 2.5rem); }
+  .cane { margin-top: 5rem; }
+  .cane-row { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 20px; min-height: 132px; }
+  .cane-row > div { padding-bottom: 1rem; }
+  .cane-far { --d: 1.3s; --w: 14px; }
+  .cane-later { --d: .95s; --w: 16px; }
+  .cane-soon { --d: .6s; --w: 18px; }
+  .cane-now { --d: .15s; --w: 20px; }
+  .seg { position: relative; display: flex; justify-content: center; color: var(--cane-leaf); contain: layout style; }
+  /* Overlap the joins so the original stagger never exposes a seam. */
+  .seg i { position: absolute; bottom: -12px; display: block; width: var(--w); height: calc(100% + 12px); background: linear-gradient(90deg, transparent 9%, color-mix(in srgb, var(--cane-highlight) 38%, transparent) 22%, color-mix(in srgb, var(--cane-highlight) 16%, transparent) 30%, transparent 45%), linear-gradient(180deg, var(--cane-stalk-shade), var(--cane-stalk) 18%, var(--cane-stalk-light) 50%, var(--cane-stalk) 82%, var(--cane-stalk-shade)); transform-origin: bottom; animation: grow .7s cubic-bezier(.2, .7, .2, 1) both; animation-delay: var(--d); }
+  .seg::after { content: ''; position: absolute; top: -3px; left: calc(50% - (var(--w) + 4px) / 2); width: calc(var(--w) + 4px); height: 6px; border-radius: 2px; border-bottom: 1px solid var(--cane-leaf-bright); background: var(--cane-node); animation: pop .35s ease-out both; animation-delay: calc(var(--d) + .55s); }
+  .cane-far .seg i { top: -24px; height: calc(100% + 36px); clip-path: polygon(50% 0, 100% 16%, 100% 100%, 0 100%, 0 16%); }
+  .cane-row:last-child .seg i { bottom: 0; height: 100%; border-radius: 0 0 4px 4px; }
+  .leaf-crown, .leaf-sprig { position: absolute; left: 0; width: 52px; fill: currentColor; overflow: visible; }
+  .leaf-crown { top: -48px; height: 128px; }
+  .leaf-sprig { top: 0; height: 80px; }
+  .leaf-layer :global(svg) { display: block; width: 100%; height: 100%; overflow: visible; }
+  .leaf-layer { contain: strict; will-change: transform, opacity; transform-origin: 26px 0; animation: pop .3s ease-out both; animation-delay: calc(2.2s + var(--layer, 0) * .12s); }
+  h3 { font-size: 1.2rem; }
+  .roadmap-description { max-width: 34ch; color: var(--color-muted); font-size: .98rem; }
+  @media (max-width: 63.999rem) {
+    .cane-row { grid-template-columns: 28px minmax(0, 1fr); gap: 16px; }
+    .leaf-crown, .leaf-sprig { left: calc(50% - 26px); }
+  }
+  @keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes pop { from { opacity: 0; transform: scaleX(.3); } to { opacity: 1; transform: scaleX(1); } }
+  @media (prefers-reduced-motion: reduce) {
+    .seg i, .seg::after, .leaf-layer { animation: none; }
+    .leaf-layer { will-change: auto; }
+  }
+</style>

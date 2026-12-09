@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-06",
+  "changes": [
+    {
+      "page": "Projects",
+      "language": "es",
+      "item": "Barbero Maykol description",
+      "before": "Sitio de una página para una barbería en Tacuarembó.",
+      "after": "Barbería · Tacuarembó · 1 página"
+    },
+    {
+      "page": "Projects",
+      "language": "en",
+      "item": "Barbero Maykol description",
+      "before": "One-page website for a barbershop in Tacuarembó.",
+      "after": "Barbershop · Tacuarembó · 1 page"
+    },
+    {
+      "page": "Projects",
+      "language": "es",
+      "item": "Cero Yuyo description",
+      "before": "Sitio de un servicio de corte de pasto en Tacuarembó.",
+      "after": "Corte de pasto · Tacuarembó"
+    },
+    {
+      "page": "Projects",
+      "language": "en",
+      "item": "Cero Yuyo description",
+      "before": "Website for a lawn care service in Tacuarembó.",
+      "after": "Lawn care · Tacuarembó"
+    },
+    {
+      "page": "Projects",
+      "language": "es",
+      "item": "Tacuara Lab description",
+      "before": "Sitio web de Tacuara Lab. Dos idiomas, carga rápida.",
+      "after": "Dos idiomas · carga rápida"
+    },
+    {
+      "page": "Projects",
+      "language": "en",
+      "item": "Tacuara Lab description",
+      "before": "Tacuara Lab's website. Two languages, fast loading.",
+      "after": "Two languages · fast loading"
+    },
+    {
+      "page": "Services",
+      "language": "es",
+      "item": "Intro",
+      "before": "Dos paquetes con precio fijo y uno a medida. Acá abajo ves qué incluye cada uno, cuánto tarda y qué no incluye.",
+      "after": "Dos paquetes con precio fijo y uno a medida: qué incluyen, cuánto tardan y qué no incluyen."
+    },
+    {
+      "page": "Services",
+      "language": "en",
+      "item": "Intro",
+      "before": "Two fixed-price packages and one custom option. Below you can see what each includes, how long it takes, and what it doesn't cover.",
+      "after": "Two fixed-price packages and one custom option: what's included, timelines, and what's not covered."
+    },
+    {
+      "page": "Contact",
+      "language": "es",
+      "item": "Duplicate WhatsApp action",
+      "before": "Escribime por WhatsApp (two actions)",
+      "after": "Escribime por WhatsApp (one action); original note moved beside it"
+    },
+    {
+      "page": "Contact",
+      "language": "en",
+      "item": "Duplicate WhatsApp action",
+      "before": "Message me on WhatsApp (two actions)",
+      "after": "Message me on WhatsApp (one action); original note moved beside it"
+    }
+  ],
+  "addedLabels": {
+    "es": {
+      "sketch": "Ejemplo de boceto (negocio ficticio)",
+      "desktop": "Escritorio",
+      "mobile": "Celular"
+    },
+    "en": {
+      "sketch": "Sketch example (fictional business)",
+      "desktop": "Desktop",
+      "mobile": "Mobile"
+    }
+  },
+  "imageAlt": "The sketch label plus its desktop/mobile caption; no additional claims.",
+  "unchanged": "All prices, package facts, included/excluded items, process sentences, trust sentences, terms, FAQ answers, contact/form text and accessible link names. Services details are folded with native disclosures, not removed."
+}
