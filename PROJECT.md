@@ -102,9 +102,12 @@ Home, Projects (grid + one case study page per project), Services & pricing, Abo
 - [x] Phase 2: Services and pricing page (ES/EN): approved packages, localized routes/metadata and exact content; build/check passed; no peso prices; approved tax wording recorded above.
 - [x] English package names: Presence / Full site / Custom; Spanish names preserved; routes and build/check passed.
 - [ ] Phase 3: features (form, WhatsApp, estimator, ES/EN, SEO, analytics)
-- [ ] Phase 4: launch checklist — in progress.
-  - Done: production-only indexing (`INDEXABLE=true` and `WORKERS_CI_BRANCH=main`), with previews noindex, blocked robots, production-only sitemaps and the 301 root redirect.
-  - In progress: social image, clean project covers and current-design case-study screenshots. Local asset refresh is implemented above; build-mode and visual verification are recorded with this task.
+- [x] Phase 4: COMPLETE. The Astro site is live on tacuaralab.com; the launch branch was merged into main with a merge commit on December 7, 2026.
+  - Live Worker: `tacuaralab`, builds `main`, with `INDEXABLE=true` set as a build variable and build command `npm run build`.
+  - Preview Worker: `tacuara-lab`, builds `astro-rebuild`, noindex.
+  - The wrangler name differs by branch on purpose (`main`: `tacuaralab`; `astro-rebuild`: `tacuara-lab`). Never merge main into astro-rebuild: doing so would break the preview Worker.
+  - PSI on the live domain: 100/100/100/100 (Performance/Accessibility/Best Practices/SEO). Form tested live.
+  - Pending: Search Console and sitemap submission, www redirect, copy pass ES/EN, About page photo, outreach.
   - Regeneration: `scripts/generate-social-image.mjs`, `scripts/prepare-project-covers.mjs` (fresh live/local captures), and `scripts/capture-case-study-screenshots.mjs` (Home/Services ES/EN).
 
 ## Rules for agents
