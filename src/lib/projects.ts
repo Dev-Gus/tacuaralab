@@ -43,12 +43,12 @@ export const projects = {
     title: 'Proyectos de diseño web en Uruguay | Tacuara Lab',
     description: 'Conocé los sitios de Barbero Maykol, Cero Yuyo y Tacuara Lab: proyectos de diseño web desde Tacuarembó, Uruguay.',
     heading: 'Proyectos',
-    intro: 'Tres sitios que hice yo: simples, rápidos y pensados para el celular.',
+    intro: 'Tres sitios que armé: una barbería, mi servicio de corte de pasto y este estudio.',
     link: 'Ver el caso de estudio',
     back: 'Volver a Proyectos',
     invitation: {
       heading: '¿Tu negocio es el próximo?',
-      text: 'Estoy tomando mis primeros cinco proyectos con precio de lanzamiento. A cambio, te pido un testimonio y permiso para mostrar el trabajo acá.',
+      text: 'Estoy tomando mis primeros cinco proyectos con precio de lanzamiento. Antes de pagar, te muestro un boceto gratis. A cambio, te pido un testimonio y permiso para mostrar el trabajo acá.',
       button: 'Escribime por WhatsApp',
       message: 'Hola Gus, vi tus proyectos y quiero que armemos algo para mi negocio.',
     },
@@ -57,12 +57,12 @@ export const projects = {
     title: 'Web design projects in Uruguay | Tacuara Lab',
     description: 'Explore the Barbero Maykol, Cero Yuyo and Tacuara Lab websites: web design projects from Tacuarembó, Uruguay.',
     heading: 'Projects',
-    intro: 'Three sites I built: simple, fast, and made for mobile.',
+    intro: 'Three sites I built: a barbershop, my lawn care service and this studio.',
     link: 'Read the case study',
     back: 'Back to Projects',
     invitation: {
       heading: 'Could your business be next?',
-      text: "I'm taking my first five projects at a launch price. In return, I ask for a testimonial and permission to show the work here.",
+      text: "I'm taking my first five projects at a launch price. Before you pay, I show you a free sketch. In return, I ask for a testimonial and permission to show the work here.",
       button: 'Message me on WhatsApp',
       message: "Hi Gus, I saw your projects and I'd like to build something for my business.",
     },
@@ -182,7 +182,7 @@ export const caseStudies: CaseStudy[] = [
         heading: 'Barbero Maykol',
         cardLabel: 'Caso de estudio',
         summary: 'Sitio de una página para una barbería en Tacuarembó.',
-        intro: 'Sitio de una página para una barbería en Tacuarembó.',
+        intro: 'Barbero Maykol es una barbería de Tacuarembó. Hice un sitio de una página para que quien lo busca vea los servicios, los horarios y reserve turno por WhatsApp.',
         liveSite: 'https://barberomaykol.netlify.app/',
         showInvitation: false,
         images: [
@@ -200,7 +200,7 @@ export const caseStudies: CaseStudy[] = [
         sections: [
           { heading: 'Qué hice', items: ['«Reservar turno» por WhatsApp como acción principal.', 'Servicios, galería, horarios y ubicación en la misma página.'] },
           { heading: 'Cómo está hecho', text: 'HTML y Tailwind CSS, alojado en Netlify.' },
-          { heading: 'Permiso', text: 'El dueño dio permiso para mostrar el proyecto.' },
+          { heading: 'Con permiso del dueño', text: 'Muestro este proyecto porque el dueño me lo permitió.' },
         ],
       },
       en: {
@@ -211,7 +211,7 @@ export const caseStudies: CaseStudy[] = [
         heading: 'Barbero Maykol',
         cardLabel: 'Case study',
         summary: 'One-page website for a barbershop in Tacuarembó.',
-        intro: 'A one-page website for a barbershop in Tacuarembó.',
+        intro: 'Barbero Maykol is a barbershop in Tacuarembó. I built a one-page site so people can see the services and hours and book through WhatsApp.',
         liveSite: 'https://barberomaykol.netlify.app/',
         showInvitation: false,
         images: [
@@ -229,7 +229,7 @@ export const caseStudies: CaseStudy[] = [
         sections: [
           { heading: 'What I did', items: ['Reservar turno on WhatsApp as the main action.', 'Services, gallery, opening hours and location on the same page.'] },
           { heading: "How it's built", text: 'HTML and Tailwind CSS, hosted on Netlify.' },
-          { heading: 'Permission', text: 'The owner gave permission to show the project.' },
+          { heading: "Shown with the owner's permission", text: "I'm showing this project because the owner allowed it." },
         ],
       },
     },
@@ -254,8 +254,8 @@ export const projectCards: ProjectCard[] = [
     cover: barberoCover,
     href: { es: caseStudyUrl('es', caseStudies[2]), en: caseStudyUrl('en', caseStudies[2]) },
     content: {
-      es: { summary: 'Sitio de una página para una barbería en Tacuarembó.', alt: 'Inicio de Barbero Maykol en el celular: nombre de la barbería y botón para reservar turno por WhatsApp.' },
-      en: { summary: 'One-page website for a barbershop in Tacuarembó.', alt: 'Barbero Maykol mobile homepage: the barbershop name and a button to book an appointment through WhatsApp.' },
+      es: { summary: 'Barbería en Tacuarembó. Se reserva turno por WhatsApp y todo está en una página.', alt: 'Inicio de Barbero Maykol en el celular: nombre de la barbería y botón para reservar turno por WhatsApp.' },
+      en: { summary: 'A barbershop in Tacuarembó. Customers book through WhatsApp and everything is on one page.', alt: 'Barbero Maykol mobile homepage: the barbershop name and a button to book an appointment through WhatsApp.' },
     },
   },
   {
@@ -263,8 +263,8 @@ export const projectCards: ProjectCard[] = [
     cover: ceroCover,
     href: { es: caseStudyUrl('es', caseStudies[0]), en: caseStudyUrl('en', caseStudies[0]) },
     content: {
-      es: { summary: 'Sitio de un servicio de corte de pasto en Tacuarembó.', alt: 'Inicio de Cero Yuyo en el celular: corte de pasto y jardinería en Tacuarembó y presupuesto gratis por WhatsApp.' },
-      en: { summary: 'Website for a lawn care service in Tacuarembó.', alt: 'Cero Yuyo mobile homepage: lawn care and gardening in Tacuarembó and a free quote through WhatsApp.' },
+      es: { summary: 'Mi servicio de corte de pasto. Fotos de antes y después y presupuesto gratis por WhatsApp.', alt: 'Inicio de Cero Yuyo en el celular: corte de pasto y jardinería en Tacuarembó y presupuesto gratis por WhatsApp.' },
+      en: { summary: 'My lawn care service. Before and after photos and a free quote through WhatsApp.', alt: 'Cero Yuyo mobile homepage: lawn care and gardening in Tacuarembó and a free quote through WhatsApp.' },
     },
   },
   {
@@ -272,8 +272,8 @@ export const projectCards: ProjectCard[] = [
     cover: tacuaraCover,
     href: { es: caseStudyUrl('es', caseStudies[1]), en: caseStudyUrl('en', caseStudies[1]) },
     content: {
-      es: { summary: 'Sitio web de Tacuara Lab. Dos idiomas, carga rápida.', alt: 'Sitio de Tacuara Lab en el celular: caña verde y beneficios de un sitio web, con horarios, Google y diseño para celular.' },
-      en: { summary: "Tacuara Lab's website. Two languages, fast loading.", alt: 'Tacuara Lab mobile website: green bamboo and website benefits, including business hours, Google and mobile design.' },
+      es: { summary: 'Este sitio. En español e inglés, con precios a la vista y puntaje 100 en PageSpeed.', alt: 'Sitio de Tacuara Lab en el celular: caña verde y beneficios de un sitio web, con horarios, Google y diseño para celular.' },
+      en: { summary: 'This site. In Spanish and English, with upfront prices and a 100 PageSpeed score.', alt: 'Tacuara Lab mobile website: green bamboo and website benefits, including business hours, Google and mobile design.' },
     },
   },
 ];

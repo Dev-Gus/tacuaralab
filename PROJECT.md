@@ -24,6 +24,8 @@ Home, Projects (grid + one case study page per project), Services & pricing, Abo
 - Privacy-friendly analytics
 
 ## Status
+- [x] Copy pass applied (ES/EN), 2026-12-09: requested Home/Projects/Barbero Maykol strings, Services includes labels and two-item sketch trust list, and bilingual noindex 404. Root redirect, pages dictionary, Projects short tags, WhatsApp links and dependencies preserved.
+  Validation: Node 24.22.1 / npm 11.19.1 clean install, build and Astro check (0 errors/warnings/hints) passed; SEO verifier passed for all 16 content pages; 80 responsive layouts passed with no overflow and aligned package labels. Mobile Lighthouse medians (5 runs/page): Home ES 97 / EN 93, Services ES/EN 100/100, Contact ES/EN 100/100; Accessibility/Best Practices 100 and CLS 0 in all 30 runs. Pre-change Home baseline medians from a temporary HEAD snapshot: ES 99 / EN 99. Requested Home Performance 100 target remains unmet locally; no performance code changes made in this copy-only pass.
 - [x] Social sharing and screenshot refresh (ES/EN), 2026-12-07: one language-neutral 1200×630 PNG with reproducible Playwright/Sharp generator; production-domain OG/Twitter metadata in the shared head; fresh mobile project covers with measured clear crop edges; refreshed Home/Services case-study images with complete hero/package boundaries; 404 favicon links. No Cloudflare configuration changes.
   Validation: Node 24.22.1 / npm 11.19.1; Astro check 0 errors/warnings/hints. Default, `INDEXABLE=true` + `main`, and `INDEXABLE=true` + `astro-rebuild` builds pass, followed by a final no-variable build. All modes have OG/Twitter images and production canonicals/alternates on 16/16 content pages; only production emits the 16-URL sitemap and allows robots. Preview modes stay noindex with no sitemap; root 301, workers.dev noindex and 404 favicons verified. PNG: 9,718 bytes. All three 720×900 covers and four complete-boundary case-study images opened and visually checked; no cut text/buttons or old navigation/Services layout.
 - [x] Clean-install repair, 2026-12-07: restored the exact two optional `@emnapi/core` / `@emnapi/runtime` lock entries removed by `6ee7d2c`; package.json unchanged. Node 24.22.1 / bundled npm 11.19.1 clean install and baseline build pass, with 0 vulnerabilities.
@@ -102,9 +104,12 @@ Home, Projects (grid + one case study page per project), Services & pricing, Abo
 - [x] Phase 2: Services and pricing page (ES/EN): approved packages, localized routes/metadata and exact content; build/check passed; no peso prices; approved tax wording recorded above.
 - [x] English package names: Presence / Full site / Custom; Spanish names preserved; routes and build/check passed.
 - [ ] Phase 3: features (form, WhatsApp, estimator, ES/EN, SEO, analytics)
-- [ ] Phase 4: launch checklist — in progress.
-  - Done: production-only indexing (`INDEXABLE=true` and `WORKERS_CI_BRANCH=main`), with previews noindex, blocked robots, production-only sitemaps and the 301 root redirect.
-  - In progress: social image, clean project covers and current-design case-study screenshots. Local asset refresh is implemented above; build-mode and visual verification are recorded with this task.
+- [x] Phase 4: COMPLETE. The Astro site is live on tacuaralab.com; the launch branch was merged into main with a merge commit on December 7, 2026.
+  - Live Worker: `tacuaralab`, builds `main`, with `INDEXABLE=true` set as a build variable and build command `npm run build`.
+  - Preview Worker: `tacuara-lab`, builds `astro-rebuild`, noindex.
+  - The wrangler name differs by branch on purpose (`main`: `tacuaralab`; `astro-rebuild`: `tacuara-lab`). Never merge main into astro-rebuild: doing so would break the preview Worker.
+  - PSI on the live domain: 100/100/100/100 (Performance/Accessibility/Best Practices/SEO). Form tested live.
+  - Pending: Search Console and sitemap submission, www redirect, copy pass ES/EN, About page photo, outreach.
   - Regeneration: `scripts/generate-social-image.mjs`, `scripts/prepare-project-covers.mjs` (fresh live/local captures), and `scripts/capture-case-study-screenshots.mjs` (Home/Services ES/EN).
 
 ## Rules for agents
