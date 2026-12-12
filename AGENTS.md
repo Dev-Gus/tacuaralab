@@ -1,5 +1,15 @@
 # Agent instructions
-Read PROJECT.md first, always. It is the source of truth.
-Work only on the `astro-rebuild` branch. Never touch `main`.
-Commit after each task. Update the Status section of PROJECT.md when something is finished.
-The business name is "Tacuara Lab", never "Labs".
+
+1. Read [PROJECT.md](PROJECT.md) first, always. It is the source of truth. Then read [docs/HANDOFF.md](docs/HANDOFF.md). Use repository evidence and available thread history; label uncertainty `UNVERIFIED`.
+2. Before work, run `git remote -v`, `git branch -a` and `git status`. Stop and report if origin is not `Dev-Gus/tacuaralab`, current branch is not `astro-rebuild`, or the tree is not clean. Do not discard others' changes.
+3. Work only on `astro-rebuild`. Never modify/push main directly. **Never merge main into astro-rebuild**: it breaks the preview Worker name. **Never delete astro-rebuild**, including after PR merge.
+4. **Never edit any Wrangler file**, including `wrangler.jsonc`. Branch-specific names are intentional. Report configuration blockers instead of modifying those files.
+5. Live: `https://tacuaralab.com`, `main`, Worker `tacuaralab`. Preview: `https://tacuara-lab.tacuaralab.workers.dev`, `astro-rebuild`, Worker `tacuara-lab`.
+6. Indexing only with **both `INDEXABLE=true` and `WORKERS_CI_BRANCH=main` at build time**. Every preview stays noindex. Never bypass the gate or deploy a production fixture to preview.
+7. Changes reach live only through a **PR from astro-rebuild into main using a merge commit**. No direct main push, squash/rebase merge or automatic source-branch deletion. Inspect the release diff for Worker-name changes; report conflicts without editing Wrangler. A push approval alone does not authorize merging or manual deployment.
+8. Commit after every task. Update PROJECT.md Status with completion, checks and limits. Keep changes within the authorized scope; documentation tasks change documentation only.
+9. **Never push without the owner's explicit message in this exact form:** `Approved: push commit <hash> to origin <branch> (<repo>)`. It must match the actual hash, branch and repo (`Dev-Gus/tacuaralab`). Approval for another hash/branch does not carry over. A request to commit or prepare a PR is not push approval.
+10. **After every push**, check the relevant Worker's Cloudflare **Deployments** view: the **top row must say Ready** and match the pushed commit/branch. Record evidence; keep checking while pending. Failed or inaccessible must be reported. Git push success or HTTP 200 is not deployment confirmation.
+11. Finish every task with **commit hash, changed files, checks/results, mobile Lighthouse results, and what could NOT be verified**. For documentation-only work, say Lighthouse was not run and why. Never present historical scores as fresh checks.
+12. Name is **Tacuara Lab**, never “Labs”. Preserve approved prices, package scope, free sketch, final/no-additional-IVA wording and 50/50 payment. Never say “pago único”, imply paid client work, or repeat the owner's name where “I” already says it. Keep planned features off-site until built and tested.
+13. Preserve ES/EN parity, honest project labels, accessibility and reduced motion. Use the handoff checks appropriate to the change. Do not send real form submissions, outreach or account messages without authorization.
